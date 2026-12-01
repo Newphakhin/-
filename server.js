@@ -196,12 +196,12 @@ registerMaster(
 registerMaster(
   'sites',
   { list: store.listSites, create: store.createSite, update: store.updateSite, remove: store.deleteSite },
-  'ไซต์งาน/โครงการ'
+  'ไซต์'
 );
 registerMaster(
   'routes',
   { list: store.listRoutes, create: store.createRoute, update: store.updateRoute, remove: store.deleteRoute },
-  'เส้นทาง'
+  'แคมป์'
 );
 
 // ----------------------------------------------------------------------------
@@ -482,9 +482,9 @@ app.post(
     if (!targetUrl) {
       return res.status(400).json({
         error: isPerSite
-          ? `ยังไม่ได้ผูก Google Sheet ${kind === 'billing' ? 'ใบเบิก' : 'สำเนา'}สำหรับโครงการ "${requestedSite}"`
+          ? `ยังไม่ได้ผูก Google Sheet ${kind === 'billing' ? 'ใบเบิก' : 'สำเนา'}สำหรับไซต์ "${requestedSite}"`
           : kind === 'billing'
-            ? 'ยังไม่ได้ผูก Google Sheet ใบเบิกโครงการ'
+            ? 'ยังไม่ได้ผูก Google Sheet ใบเบิกไซต์'
             : 'ยังไม่ได้ผูก Google Sheet สำเนาโซน'
       });
     }

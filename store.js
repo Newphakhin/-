@@ -7,8 +7,8 @@ const useSupabase = Boolean(isSupabaseConfigured && supabase);
 // ตารางจริงที่ใช้เก็บข้อมูล (ใช้ตารางเดิมที่มีอยู่แล้วใน Supabase / SQLite เพื่อให้ใช้งานได้ทันทีโดยไม่ต้องรัน SQL เพิ่ม)
 //  - คนขับ      → master_workers   (name, default_route ← ใช้เก็บ default_vehicle, active)
 //  - ทะเบียนรถ  → master_vehicles  (plate ← license_plate, active)
-//  - โครงการ    → system_settings  (key = v3_sites,  JSON)
-//  - เส้นทาง    → system_settings  (key = v3_routes, JSON)
+//  - ไซต์    → system_settings  (key = v3_sites,  JSON)
+//  - แคมป์    → system_settings  (key = v3_routes, JSON)
 //  - เที่ยววิ่ง → travel_logs      (worker_name ← id ของรายการ, gps_status ← JSON เต็มรูปแบบ, คอลัมน์อื่นเก็บค่าสำคัญไว้ดูใน Dashboard)
 const T = {
   workers: 'master_workers',
@@ -552,10 +552,10 @@ async function listSites(activeOnly = false) {
 
 async function createSite({ site_name, zone_name, default_origin, default_origins, active }) {
   const name = str(site_name);
-  if (!name) throw httpError(400, 'กรุณาระบุชื่อไซต์งาน / โครงการ');
+  if (!name) throw httpError(400, 'กรุณาระบุชื่อไซต์');
   const items = await listSites();
   if (items.some((s) => s.site_name === name)) {
-    throw httpError(409, `ไซต์งาน/โครงการ "${name}" มีอยู่ในระบบแล้ว`);
+    throw httpError(409, `ไซต์ "${name}" มีอยู่ในระบบแล้ว`);
   }
   const origins =
     default_origins !== undefined
@@ -577,12 +577,12 @@ async function createSite({ site_name, zone_name, default_origin, default_origin
 async function updateSite(id, { site_name, zone_name, default_origin, default_origins, active }) {
   const items = await listSites();
   const idx = items.findIndex((s) => s.id === Number(id));
-  if (idx === -1) throw httpError(404, 'ไม่พบไซต์งาน/โครงการที่ต้องการแก้ไข');
+  if (idx === -1) throw httpError(404, 'ไม่พบไซต์ที่ต้องการแก้ไข');
   const existing = items[idx];
   const newName = site_name !== undefined ? str(site_name) : existing.site_name;
-  if (!newName) throw httpError(400, 'ชื่อไซต์งาน/โครงการห้ามเว้นว่าง');
+  if (!newName) throw httpError(400, 'ชื่อไซต์ห้ามเว้นว่าง');
   if (newName !== existing.site_name && items.some((s) => s.site_name === newName)) {
-    throw httpError(409, `ไซต์งาน/โครงการ "${newName}" มีอยู่ในระบบแล้ว`);
+    throw httpError(409, `ไซต์ "${newName}" มีอยู่ในระบบแล้ว`);
   }
   const origins =
     default_origins !== undefined
@@ -602,7 +602,7 @@ async function updateSite(id, { site_name, zone_name, default_origin, default_or
   let cascadedLogsCount = 0;
   if (newName !== existing.site_name) {
     cascadedLogsCount = await cascadeLogField('site_name', existing.site_name, newName);
-    // อัปเดตโครงการที่ผูกไว้ในคนขับและเส้นทางด้วย
+    // อัปเดตไซต์ที่ผูกไว้ในคนขับและแคมป์ด้วย
     const bMap = await getWorkerBindingsMap();
     let bChanged = false;
     for (const k of Object.keys(bMap)) {
@@ -631,7 +631,7 @@ async function updateSite(id, { site_name, zone_name, default_origin, default_or
     }
     if (rChanged) await setKV(KV_ROUTES, routes);
 
-    // อัปเดตชื่อโครงการที่ผูกไว้ใน Google Sheets แยกตามโครงการด้วย (ทั้งสำเนาและใบเบิก)
+    // อัปเดตชื่อไซต์ที่ผูกไว้ใน Google Sheets แยกตามไซต์ด้วย (ทั้งสำเนาและใบเบิก)
     const gs = await getGoogleSheetsConfig();
     let gsChanged = false;
     const zoneBySite = { ...(gs.zone_by_site || {}) };
@@ -658,14 +658,14 @@ async function updateSite(id, { site_name, zone_name, default_origin, default_or
 async function deleteSite(id) {
   const items = await listSites();
   const idx = items.findIndex((s) => s.id === Number(id));
-  if (idx === -1) throw httpError(404, 'ไม่พบไซต์งาน/โครงการที่ต้องการลบ');
+  if (idx === -1) throw httpError(404, 'ไม่พบไซต์ที่ต้องการลบ');
   const [deleted] = items.splice(idx, 1);
   await setKV(KV_SITES, items);
   return deleted;
 }
 
 // ============================================================================
-// Master: Routes — เส้นทาง / ที่หมาย  — เก็บใน system_settings
+// Master: Routes — แคมป์ / ที่หมาย  — เก็บใน system_settings
 // ============================================================================
 
 const routeFromItem = (r) => ({
@@ -693,7 +693,7 @@ function buildRouteRecord(input, base = {}) {
     input.destination !== undefined ? str(input.destination) : base.destination || '';
   const default_site =
     input.default_site !== undefined ? str(input.default_site) : base.default_site || '';
-  if (!origin) throw httpError(400, 'กรุณาระบุต้นทาง (จุดรับ) ของเส้นทาง');
+  if (!origin) throw httpError(400, 'กรุณาระบุต้นทาง (จุดรับ) ของแคมป์');
   const defaultSheet = destination ? `${origin} - ${destination}` : origin;
   const sheet =
     (input.route_sheet_name !== undefined ? str(input.route_sheet_name) : base.route_sheet_name) ||
@@ -729,7 +729,7 @@ async function createRoute(input) {
   const record = buildRouteRecord(input);
   if (items.some((r) => r.origin === record.origin && r.destination === record.destination)) {
     const label = record.destination ? `${record.origin} → ${record.destination}` : record.origin;
-    throw httpError(409, `เส้นทาง "${label}" มีอยู่ในระบบแล้ว`);
+    throw httpError(409, `แคมป์ "${label}" มีอยู่ในระบบแล้ว`);
   }
   const created = { id: items.reduce((m, r) => Math.max(m, r.id), 0) + 1, ...record };
   items.push(created);
@@ -740,7 +740,7 @@ async function createRoute(input) {
 async function updateRoute(id, input) {
   const items = await listRoutes();
   const idx = items.findIndex((r) => r.id === Number(id));
-  if (idx === -1) throw httpError(404, 'ไม่พบเส้นทางที่ต้องการแก้ไข');
+  if (idx === -1) throw httpError(404, 'ไม่พบแคมป์ที่ต้องการแก้ไข');
   const oldOrigin = items[idx].origin;
   const record = buildRouteRecord(input, items[idx]);
   if (
@@ -749,7 +749,7 @@ async function updateRoute(id, input) {
     )
   ) {
     const label = record.destination ? `${record.origin} → ${record.destination}` : record.origin;
-    throw httpError(409, `เส้นทาง "${label}" มีอยู่ในระบบแล้ว`);
+    throw httpError(409, `แคมป์ "${label}" มีอยู่ในระบบแล้ว`);
   }
   items[idx] = { id: items[idx].id, ...record };
   await setKV(KV_ROUTES, items);
@@ -774,7 +774,7 @@ async function updateRoute(id, input) {
 async function deleteRoute(id) {
   const items = await listRoutes();
   const idx = items.findIndex((r) => r.id === Number(id));
-  if (idx === -1) throw httpError(404, 'ไม่พบเส้นทางที่ต้องการลบ');
+  if (idx === -1) throw httpError(404, 'ไม่พบแคมป์ที่ต้องการลบ');
   const [deleted] = items.splice(idx, 1);
   await setKV(KV_ROUTES, items);
   return deleted;
@@ -1070,17 +1070,17 @@ async function saveGoogleSheetsConfig(patch = {}) {
   if (patch.zone_url !== undefined) next.zone_url = validateAppsScriptUrl(patch.zone_url, 'Google Sheet สำเนาโซน');
   if (patch.zone_name !== undefined) next.zone_name = str(patch.zone_name);
   if (patch.zone_sheet_url !== undefined) next.zone_sheet_url = str(patch.zone_sheet_url);
-  if (patch.billing_url !== undefined) next.billing_url = validateAppsScriptUrl(patch.billing_url, 'Google Sheet ใบเบิกโครงการ');
+  if (patch.billing_url !== undefined) next.billing_url = validateAppsScriptUrl(patch.billing_url, 'Google Sheet ใบเบิกไซต์');
   if (patch.billing_name !== undefined) next.billing_name = str(patch.billing_name);
   if (patch.billing_sheet_url !== undefined) next.billing_sheet_url = str(patch.billing_sheet_url);
   if (patch.billing_site !== undefined) next.billing_site = str(patch.billing_site);
   if (patch.auto_sync !== undefined) next.auto_sync = Boolean(patch.auto_sync);
 
-  // ผูก/แก้/ยกเลิก Google Sheet สำเนาแยกเฉพาะโครงการเดียวแบบไม่กระทบโครงการอื่น
+  // ผูก/แก้/ยกเลิก Google Sheet สำเนาแยกเฉพาะไซต์เดียวแบบไม่กระทบไซต์อื่น
   if (patch.zone_site_entry && typeof patch.zone_site_entry === 'object') {
     const sName = str(patch.zone_site_entry.site_name);
-    if (!sName) throw httpError(400, 'กรุณาระบุชื่อโครงการที่ต้องการผูก Google Sheet สำเนา');
-    const cleanUrl = validateAppsScriptUrl(patch.zone_site_entry.url, `Google Sheet สำเนาโครงการ ${sName}`);
+    if (!sName) throw httpError(400, 'กรุณาระบุชื่อไซต์ที่ต้องการผูก Google Sheet สำเนา');
+    const cleanUrl = validateAppsScriptUrl(patch.zone_site_entry.url, `Google Sheet สำเนาไซต์ ${sName}`);
     if (!cleanUrl) {
       delete next.zone_by_site[sName];
     } else {
@@ -1095,7 +1095,7 @@ async function saveGoogleSheetsConfig(patch = {}) {
     for (const [sKey, val] of Object.entries(patch.zone_by_site)) {
       const sName = str(sKey);
       if (!sName || !val || typeof val !== 'object') continue;
-      const cleanUrl = validateAppsScriptUrl(val.url, `Google Sheet สำเนาโครงการ ${sName}`);
+      const cleanUrl = validateAppsScriptUrl(val.url, `Google Sheet สำเนาไซต์ ${sName}`);
       if (!cleanUrl) continue;
       cleaned[sName] = {
         url: cleanUrl,
@@ -1106,11 +1106,11 @@ async function saveGoogleSheetsConfig(patch = {}) {
     next.zone_by_site = cleaned;
   }
 
-  // ผูก/แก้/ยกเลิก Google Sheet ใบเบิกแยกเฉพาะโครงการเดียวแบบไม่กระทบโครงการอื่น
+  // ผูก/แก้/ยกเลิก Google Sheet ใบเบิกแยกเฉพาะไซต์เดียวแบบไม่กระทบไซต์อื่น
   if (patch.billing_site_entry && typeof patch.billing_site_entry === 'object') {
     const sName = str(patch.billing_site_entry.site_name);
-    if (!sName) throw httpError(400, 'กรุณาระบุชื่อโครงการที่ต้องการผูก Google Sheet ใบเบิก');
-    const cleanUrl = validateAppsScriptUrl(patch.billing_site_entry.url, `Google Sheet ใบเบิกโครงการ ${sName}`);
+    if (!sName) throw httpError(400, 'กรุณาระบุชื่อไซต์ที่ต้องการผูก Google Sheet ใบเบิก');
+    const cleanUrl = validateAppsScriptUrl(patch.billing_site_entry.url, `Google Sheet ใบเบิกไซต์ ${sName}`);
     if (!cleanUrl) {
       delete next.billing_by_site[sName];
     } else {
@@ -1125,7 +1125,7 @@ async function saveGoogleSheetsConfig(patch = {}) {
     for (const [sKey, val] of Object.entries(patch.billing_by_site)) {
       const sName = str(sKey);
       if (!sName || !val || typeof val !== 'object') continue;
-      const cleanUrl = validateAppsScriptUrl(val.url, `Google Sheet ใบเบิกโครงการ ${sName}`);
+      const cleanUrl = validateAppsScriptUrl(val.url, `Google Sheet ใบเบิกไซต์ ${sName}`);
       if (!cleanUrl) continue;
       cleaned[sName] = {
         url: cleanUrl,

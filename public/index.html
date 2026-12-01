@@ -86,7 +86,7 @@
             บริษัท จักรพงษ์ ขนส่ง (2003) จำกัด
           </p>
           <p class="text-zinc-400 text-xs leading-relaxed">
-            บันทึกเที่ยววิ่งรถรับ-ส่งพนักงานทุกวัน แล้วกดออกไฟล์ Excel สำเนาโซนและใบเบิกโครงการได้ทันทีเมื่อสิ้นงวด
+            บันทึกเที่ยววิ่งรถรับ-ส่งพนักงานทุกวัน แล้วกดออกไฟล์ Excel สำเนาโซนและใบเบิกไซต์ได้ทันทีเมื่อสิ้นงวด
           </p>
 
           <div class="mt-6 space-y-3.5 text-xs text-zinc-300">
@@ -96,7 +96,7 @@
               </div>
               <div>
                 <p class="font-semibold text-white">บันทึกครั้งเดียว ออกเอกสารครบ 2 รูปแบบ</p>
-                <p class="text-zinc-400">ผูกคนขับ ทะเบียนรถ โครงการ และเส้นทางแบบ Auto-fill ลดการกรอกซ้ำ</p>
+                <p class="text-zinc-400">ผูกคนขับ ทะเบียนรถ ไซต์ และแคมป์แบบ Auto-fill ลดการกรอกซ้ำ</p>
               </div>
             </div>
             <div class="flex items-start gap-3">
@@ -347,7 +347,7 @@
               class="sidebar-item w-full min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition cursor-pointer">
               <span class="flex items-center gap-2.5 truncate">
                 <i class="fa-solid fa-file-excel w-4 text-center"></i>
-                <span class="truncate">ไฟล์ Excel แยกโครงการ</span>
+                <span class="truncate">ไฟล์ Excel แยกไซต์</span>
               </span>
               <span id="menu-badge-excel" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">0</span>
             </button>
@@ -384,7 +384,7 @@
               class="sidebar-item w-full min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition cursor-pointer">
               <span class="flex items-center gap-2.5 truncate">
                 <i class="fa-solid fa-building w-4 text-center"></i>
-                <span class="truncate">3. โครงการ</span>
+                <span class="truncate">3. ไซต์</span>
               </span>
               <span id="count-sites" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">0</span>
             </button>
@@ -392,7 +392,7 @@
               class="sidebar-item w-full min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition cursor-pointer">
               <span class="flex items-center gap-2.5 truncate">
                 <i class="fa-solid fa-route w-4 text-center"></i>
-                <span class="truncate">4. เส้นทาง</span>
+                <span class="truncate">4. แคมป์</span>
               </span>
               <span id="count-routes" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">0</span>
             </button>
@@ -477,7 +477,7 @@
               <div class="min-w-0">
                 <p class="text-xs text-slate-500">รายชื่อที่ตั้งค่าไว้</p>
                 <p id="stat-master-summary" class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5 leading-snug">
-                  คนขับ 0 • รถ 0 • โครงการ 0 • เส้นทาง 0
+                  คนขับ 0 • รถ 0 • ไซต์ 0 • แคมป์ 0
                 </p>
               </div>
             </div>
@@ -492,7 +492,7 @@
               <div class="text-xs sm:text-sm text-amber-950">
                 <p class="font-bold">ยังตั้งค่าไม่ครบ — ต้องเพิ่มข้อมูลหลักก่อนจึงจะบันทึกเที่ยววิ่งได้สะดวก</p>
                 <p id="empty-master-hint-text" class="text-amber-800 text-xs mt-0.5">
-                  กรุณาเพิ่ม ทะเบียนรถ, รายชื่อคนขับ, โครงการ และเส้นทาง ก่อนเริ่มบันทึกเที่ยววิ่ง
+                  กรุณาเพิ่ม ทะเบียนรถ, รายชื่อคนขับ, ไซต์ และแคมป์ ก่อนเริ่มบันทึกเที่ยววิ่ง
                 </p>
               </div>
             </div>
@@ -511,7 +511,7 @@
             <button type="button" id="step-1" class="text-left bg-white rounded-2xl p-4 border-2 border-slate-200 hover:border-amber-400 shadow-sm flex items-start gap-3 transition cursor-pointer">
               <span id="step-1-num" class="w-9 h-9 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-base font-bold shrink-0">1</span>
               <span class="min-w-0">
-                <span class="block text-sm font-bold text-slate-900">ตั้งค่ารายชื่อ รถ และเส้นทาง</span>
+                <span class="block text-sm font-bold text-slate-900">ตั้งค่ารายชื่อ รถ และแคมป์</span>
                 <span class="block text-[11px] text-slate-500">ทำครั้งแรกครั้งเดียว (แอดมิน)</span>
                 <span id="step-1-status" class="block text-xs font-semibold mt-1 text-amber-700">กำลังตรวจสอบ...</span>
               </span>
@@ -528,7 +528,7 @@
               <span class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-base font-bold shrink-0">3</span>
               <span class="min-w-0">
                 <span class="block text-sm font-bold text-slate-900">ออกเอกสาร Excel / ชีต</span>
-                <span class="block text-[11px] text-slate-500">แยกสำเนาและใบเบิกตามแต่ละโครงการ</span>
+                <span class="block text-[11px] text-slate-500">แยกสำเนาและใบเบิกตามแต่ละไซต์</span>
                 <span class="block text-xs font-semibold mt-1 text-emerald-700">เลือกงวด → กดส่งออก</span>
               </span>
             </button>
@@ -554,15 +554,15 @@
                   <i class="fa-solid fa-table-list"></i>
                 </div>
                 <p class="text-sm font-bold text-slate-900">รายการเที่ยววิ่ง</p>
-                <p class="text-xs text-slate-500">ดูตาราง กรองตามโครงการ/งวด แก้ไข และลบรายการ</p>
+                <p class="text-xs text-slate-500">ดูตาราง กรองตามไซต์/งวด แก้ไข และลบรายการ</p>
               </button>
 
               <button type="button" data-page="excel" class="p-4 rounded-xl border border-slate-200 hover:border-sky-500 hover:bg-sky-50/40 text-left transition cursor-pointer space-y-1.5">
                 <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
                   <i class="fa-solid fa-file-excel"></i>
                 </div>
-                <p class="text-sm font-bold text-slate-900">ไฟล์ Excel แยกโครงการ</p>
-                <p class="text-xs text-slate-500">ผูกไฟล์ เขียนทับ และโหลดสำเนา/ใบเบิกแยกแต่ละโครงการ</p>
+                <p class="text-sm font-bold text-slate-900">ไฟล์ Excel แยกไซต์</p>
+                <p class="text-xs text-slate-500">ผูกไฟล์ เขียนทับ และโหลดสำเนา/ใบเบิกแยกแต่ละไซต์</p>
               </button>
 
               <button type="button" data-page="gsheet" class="p-4 rounded-xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/40 text-left transition cursor-pointer space-y-1.5">
@@ -570,7 +570,7 @@
                   <i class="fa-brands fa-google"></i>
                 </div>
                 <p class="text-sm font-bold text-slate-900">Google Sheets ออนไลน์</p>
-                <p class="text-xs text-slate-500">ผูกชีตและไหลข้อมูลสำเนา/ใบเบิกแยกแต่ละโครงการ</p>
+                <p class="text-xs text-slate-500">ผูกชีตและไหลข้อมูลสำเนา/ใบเบิกแยกแต่ละไซต์</p>
               </button>
             </div>
           </div>
@@ -583,7 +583,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-lg font-bold text-slate-900">บันทึกเที่ยววิ่ง</h2>
-              <p class="text-xs text-slate-500">กรอกข้อมูลการเดินทางพนักงาน — ระบบแนะนำรถ โครงการ และเส้นทางที่ผูกไว้ให้อัตโนมัติ</p>
+              <p class="text-xs text-slate-500">กรอกข้อมูลการเดินทางพนักงาน — ระบบแนะนำรถ ไซต์ และแคมป์ที่ผูกไว้ให้อัตโนมัติ</p>
             </div>
             <button type="button" data-page="logs" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition">
               <i class="fa-solid fa-table-list text-indigo-600"></i>
@@ -603,7 +603,7 @@
                   ขั้นที่ 2: บันทึกเที่ยววิ่ง
                 </h2>
                 <p id="form-mode-subtitle" class="text-xs text-slate-500">
-                  กรอก 1 ครั้งต่อ 1 เที่ยว (ขาไป 1 รายการ ขากลับ 1 รายการ) — เลือกเส้นทางแล้วระบบเติมต้นทาง ปลายทาง เวลา และราคาให้เอง
+                  กรอก 1 ครั้งต่อ 1 เที่ยว (ขาไป 1 รายการ ขากลับ 1 รายการ) — เลือกแคมป์แล้วระบบเติมต้นทาง ปลายทาง เวลา และราคาให้เอง
                 </p>
               </div>
             </div>
@@ -752,28 +752,28 @@
 
             </div>
 
-            <!-- Row 2: 5. โครงการ (วางบิล) + 6. เส้นทาง (จาก ↔ ถึง ลิงก์กัน สลับได้ พิมพ์ได้ + ดรอปดาวน์ ▾) -->
+            <!-- Row 2: 5. ไซต์ (วางบิล) + 6. แคมป์ (จาก ↔ ถึง ลิงก์กัน สลับได้ พิมพ์ได้ + ดรอปดาวน์ ▾) -->
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
 
-              <!-- 5. โครงการ (ที่จะวางบิล) — พิมพ์ได้ + ดรอปดาวน์ ▾ ลิงก์กับเส้นทางอัตโนมัติ -->
+              <!-- 5. ไซต์ (ที่จะวางบิล) — พิมพ์ได้ + ดรอปดาวน์ ▾ ลิงก์กับแคมป์อัตโนมัติ -->
               <div class="md:col-span-5 lg:col-span-4">
                 <label for="form-site" class="block text-sm font-semibold text-slate-700 mb-1.5">
                   <i class="fa-solid fa-building text-amber-500 mr-1"></i>
-                  5. โครงการ (ที่จะวางบิล)
+                  5. ไซต์ (ที่จะวางบิล)
                 </label>
                 <div class="relative combo-wrap" data-combo="form-site">
                   <input
                     type="text"
                     id="form-site"
                     autocomplete="off"
-                    placeholder="เลือก หรือ พิมพ์ชื่อโครงการ..."
+                    placeholder="เลือก หรือ พิมพ์ชื่อไซต์..."
                     class="w-full min-h-[44px] pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition"
                   />
                   <button
                     type="button"
                     data-combo-toggle="form-site"
                     tabindex="-1"
-                    title="เปิดรายการโครงการ"
+                    title="เปิดรายการไซต์"
                     class="absolute inset-y-0 right-0 w-10 flex items-center justify-center text-slate-400 hover:text-indigo-600 cursor-pointer transition"
                   >
                     <i class="fa-solid fa-chevron-down text-xs"></i>
@@ -783,15 +783,15 @@
                     class="hidden absolute left-0 right-0 top-full mt-1 z-50 bg-white rounded-xl border border-slate-200 shadow-xl max-h-60 overflow-y-auto py-1"
                   ></div>
                 </div>
-                <p id="form-site-rec-hint" class="mt-1.5 text-[11px] text-slate-500">เลือกจากดรอปดาวน์หรือพิมพ์เองได้ — ระบบขึ้นแนะนำโครงการที่ผูกไว้ให้</p>
+                <p id="form-site-rec-hint" class="mt-1.5 text-[11px] text-slate-500">เลือกจากดรอปดาวน์หรือพิมพ์เองได้ — ระบบขึ้นแนะนำไซต์ที่ผูกไว้ให้</p>
               </div>
 
-              <!-- 6. เส้นทาง: จาก (ต้นทาง) ⇄ ถึง (ปลายทาง) — พิมพ์ได้ + ดรอปดาวน์ ▾ สลับไปมาได้ -->
+              <!-- 6. แคมป์: จาก (ต้นทาง) ⇄ ถึง (ปลายทาง) — พิมพ์ได้ + ดรอปดาวน์ ▾ สลับไปมาได้ -->
               <div class="md:col-span-7 lg:col-span-8">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <span class="text-sm font-semibold text-slate-700">
                     <i class="fa-solid fa-route text-emerald-600 mr-1"></i>
-                    6. เส้นทาง (จาก ↔ ถึง) <span class="text-rose-600">*</span>
+                    6. แคมป์ (จาก ↔ ถึง) <span class="text-rose-600">*</span>
                   </span>
                   <span id="swap-status-badge" class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-semibold">
                     <i class="fa-solid fa-right-left text-[10px]"></i>
@@ -813,7 +813,7 @@
                       type="button"
                       data-combo-toggle="form-origin"
                       tabindex="-1"
-                      title="เปิดรายการเส้นทาง/จุดรับ"
+                      title="เปิดรายการแคมป์/จุดรับ"
                       class="absolute inset-y-0 right-0 w-10 flex items-center justify-center text-slate-400 hover:text-indigo-600 cursor-pointer transition"
                     >
                       <i class="fa-solid fa-chevron-down text-xs"></i>
@@ -847,7 +847,7 @@
                       type="button"
                       data-combo-toggle="form-destination"
                       tabindex="-1"
-                      title="เปิดรายการปลายทาง/โครงการ"
+                      title="เปิดรายการปลายทาง/ไซต์"
                       class="absolute inset-y-0 right-0 w-10 flex items-center justify-center text-slate-400 hover:text-indigo-600 cursor-pointer transition"
                     >
                       <i class="fa-solid fa-chevron-down text-xs"></i>
@@ -858,7 +858,7 @@
                     ></div>
                   </div>
                 </div>
-                <p id="form-route-rec-hint" class="mt-1.5 text-[11px] text-slate-500">เลือกจากดรอปดาวน์หรือพิมพ์เองได้อิสระ — ระบบขึ้นแนะนำเส้นทางที่ผูกไว้ให้</p>
+                <p id="form-route-rec-hint" class="mt-1.5 text-[11px] text-slate-500">เลือกจากดรอปดาวน์หรือพิมพ์เองได้อิสระ — ระบบขึ้นแนะนำแคมป์ที่ผูกไว้ให้</p>
 
                 <!-- บันทึกขากลับอัตโนมัติ (ไป + กลับ = 2 เที่ยว) -->
                 <div id="auto-return-box" class="mt-2.5 px-3 py-2 rounded-xl bg-emerald-50/70 border border-emerald-200 flex flex-wrap items-center justify-between gap-2">
@@ -878,7 +878,7 @@
                 <!-- Route Sheet / Billing Title Summary + Toggle -->
                 <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                   <span id="form-route-meta-preview" class="text-slate-500">
-                    ชื่อแผ่นงานใน Excel และชื่อรายการในใบเบิก ระบบตั้งให้ตามเส้นทางอัตโนมัติ
+                    ชื่อแผ่นงานใน Excel และชื่อรายการในใบเบิก ระบบตั้งให้ตามแคมป์อัตโนมัติ
                   </span>
                   <button
                     type="button"
@@ -1071,7 +1071,7 @@
         </section>
 
         <!-- =================================================================== -->
-        <!-- PAGE 4: ไฟล์ Excel แยกโครงการ (Local Binding + Quick Download)      -->
+        <!-- PAGE 4: ไฟล์ Excel แยกไซต์ (Local Binding + Quick Download)      -->
         <!-- =================================================================== -->
         <section id="page-excel" data-page-section="excel" class="hidden space-y-4">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
@@ -1081,8 +1081,8 @@
                   <i class="fa-solid fa-file-excel text-lg"></i>
                 </div>
                 <div>
-                  <h2 class="text-base font-bold text-slate-900">ส่งออกและผูกไฟล์ Excel แยกแต่ละโครงการ</h2>
-                  <p class="text-xs text-slate-500">เลือกงวดด้านล่าง แล้วกดผูกไฟล์ / เขียนทับ / ดาวน์โหลดแยกสำเนาและใบเบิกของแต่ละโครงการได้เลย</p>
+                  <h2 class="text-base font-bold text-slate-900">ส่งออกและผูกไฟล์ Excel แยกแต่ละไซต์</h2>
+                  <p class="text-xs text-slate-500">เลือกงวดด้านล่าง แล้วกดผูกไฟล์ / เขียนทับ / ดาวน์โหลดแยกสำเนาและใบเบิกของแต่ละไซต์ได้เลย</p>
                 </div>
               </div>
 
@@ -1103,7 +1103,7 @@
                   class="min-h-[40px] px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 active:bg-black text-white text-xs sm:text-sm font-semibold shadow-sm border border-amber-400/30 flex items-center gap-2 transition cursor-pointer"
                 >
                   <i class="fa-solid fa-file-invoice-dollar text-amber-400"></i>
-                  <span>ดาวน์โหลดใบเบิก (เลือกโครงการ)</span>
+                  <span>ดาวน์โหลดใบเบิก (เลือกไซต์)</span>
                 </button>
               </div>
             </div>
@@ -1129,22 +1129,22 @@
             </p>
             <div class="grid grid-cols-1 xl:grid-cols-2 gap-2.5">
 
-              <!-- 1. สำเนาโซนแยกตามโครงการ (ไม่รวมกัน) -->
+              <!-- 1. สำเนาโซนแยกตามไซต์ (ไม่รวมกัน) -->
               <div class="flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-amber-50/80 border border-amber-200">
                 <div class="flex-1 min-w-[200px] min-h-[40px] px-3.5 py-1.5 rounded-xl bg-white border border-amber-300 text-xs sm:text-sm font-semibold text-amber-950 flex items-center gap-2">
                   <i class="fa-solid fa-layer-group text-amber-600 shrink-0"></i>
-                  <span class="truncate">ไฟล์สำเนาแยกแต่ละโครงการ:</span>
-                  <span id="excel-zone-sites-bound-count" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold shrink-0">ผูกแล้ว 0 โครงการ</span>
+                  <span class="truncate">ไฟล์สำเนาแยกแต่ละไซต์:</span>
+                  <span id="excel-zone-sites-bound-count" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold shrink-0">ผูกแล้ว 0 ไซต์</span>
                 </div>
 
                 <button
                   type="button"
                   id="btn-sync-all-excel-zone-sites"
                   class="min-h-[40px] px-4 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-1.5 transition cursor-pointer shrink-0"
-                  title="เขียนข้อมูลล่าสุดลงไฟล์สำเนา Excel ของทุกโครงการที่ผูกไว้ (แยกไฟล์แต่ละโครงการ ไม่รวมกัน)"
+                  title="เขียนข้อมูลล่าสุดลงไฟล์สำเนา Excel ของทุกไซต์ที่ผูกไว้ (แยกไฟล์แต่ละไซต์ ไม่รวมกัน)"
                 >
                   <i class="fa-solid fa-file-arrow-down"></i>
-                  <span>เขียนสำเนาทุกโครงการที่ผูก</span>
+                  <span>เขียนสำเนาทุกไซต์ที่ผูก</span>
                 </button>
 
                 <!-- Legacy combined zone controls (hidden unless legacy handle exists) -->
@@ -1164,22 +1164,22 @@
                 </div>
               </div>
 
-              <!-- 2. ใบเบิกแยกตามโครงการ (ไม่รวมกัน) -->
+              <!-- 2. ใบเบิกแยกตามไซต์ (ไม่รวมกัน) -->
               <div class="flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-sky-50/80 border border-sky-200">
                 <div class="flex-1 min-w-[200px] min-h-[40px] px-3.5 py-1.5 rounded-xl bg-white border border-sky-300 text-xs sm:text-sm font-semibold text-sky-900 flex items-center gap-2">
                   <i class="fa-solid fa-layer-group text-sky-600 shrink-0"></i>
-                  <span class="truncate">ไฟล์ใบเบิกแยกแต่ละโครงการ:</span>
-                  <span id="excel-sites-bound-count" class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold shrink-0">ผูกแล้ว 0 โครงการ</span>
+                  <span class="truncate">ไฟล์ใบเบิกแยกแต่ละไซต์:</span>
+                  <span id="excel-sites-bound-count" class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold shrink-0">ผูกแล้ว 0 ไซต์</span>
                 </div>
 
                 <button
                   type="button"
                   id="btn-sync-all-excel-sites"
                   class="min-h-[40px] px-4 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-1.5 transition cursor-pointer shrink-0"
-                  title="เขียนข้อมูลล่าสุดลงไฟล์ใบเบิก Excel ของทุกโครงการที่ผูกไว้ (แยกไฟล์แต่ละโครงการ ไม่รวมกัน)"
+                  title="เขียนข้อมูลล่าสุดลงไฟล์ใบเบิก Excel ของทุกไซต์ที่ผูกไว้ (แยกไฟล์แต่ละไซต์ ไม่รวมกัน)"
                 >
                   <i class="fa-solid fa-file-invoice"></i>
-                  <span>เขียนใบเบิกทุกโครงการที่ผูก</span>
+                  <span>เขียนใบเบิกทุกไซต์ที่ผูก</span>
                 </button>
 
                 <!-- Legacy combined billing controls (hidden unless legacy handle exists) -->
@@ -1201,12 +1201,12 @@
 
             </div>
 
-            <!-- ปุ่มแยกไฟล์ Excel สำเนา & ใบเบิกแต่ละโครงการ (ไม่เอารวม) -->
+            <!-- ปุ่มแยกไฟล์ Excel สำเนา & ใบเบิกแต่ละไซต์ (ไม่เอารวม) -->
             <div id="excel-per-site-section" class="p-3 rounded-2xl bg-slate-50/80 border border-slate-200/90 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-900">
                   <i class="fa-solid fa-building-circle-arrow-right text-sky-600"></i>
-                  <span>ปุ่มแยกแต่ละโครงการ (Excel — แยกทั้ง <span class="text-amber-700">สำเนา</span> และ <span class="text-sky-700">ใบเบิก</span> ใครโครงการมัน ไม่รวมกัน)</span>
+                  <span>ปุ่มแยกแต่ละไซต์ (Excel — แยกทั้ง <span class="text-amber-700">สำเนา</span> และ <span class="text-sky-700">ใบเบิก</span> ใครไซต์มัน ไม่รวมกัน)</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                   <div class="relative">
@@ -1214,7 +1214,7 @@
                     <input
                       type="text"
                       id="excel-sites-search"
-                      placeholder="ค้นหาชื่อโครงการ..."
+                      placeholder="ค้นหาชื่อไซต์..."
                       class="w-44 sm:w-52 min-h-[30px] pl-7 pr-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"
                     />
                   </div>
@@ -1223,7 +1223,7 @@
                     id="btn-excel-sites-toggle"
                     class="min-h-[30px] px-2.5 py-1 rounded-lg bg-white hover:bg-sky-100 text-sky-800 border border-sky-300 text-[11px] font-semibold cursor-pointer transition"
                   >
-                    แสดงทุกโครงการ
+                    แสดงทุกไซต์
                   </button>
                 </div>
               </div>
@@ -1259,8 +1259,8 @@
                   <i class="fa-brands fa-google text-lg"></i>
                 </div>
                 <div>
-                  <h2 class="text-base font-bold text-slate-900">ไหลข้อมูลลง Google Sheets ออนไลน์ (แยกแต่ละโครงการ)</h2>
-                  <p class="text-xs text-slate-500">ใช้ได้ทั้งคอมพิวเตอร์และมือถือ — ตั้งค่าครั้งเดียวแล้วกดไหลลงชีตของแต่ละโครงการได้ทันที</p>
+                  <h2 class="text-base font-bold text-slate-900">ไหลข้อมูลลง Google Sheets ออนไลน์ (แยกแต่ละไซต์)</h2>
+                  <p class="text-xs text-slate-500">ใช้ได้ทั้งคอมพิวเตอร์และมือถือ — ตั้งค่าครั้งเดียวแล้วกดไหลลงชีตของแต่ละไซต์ได้ทันที</p>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -1301,22 +1301,22 @@
 
             <div class="grid grid-cols-1 xl:grid-cols-2 gap-2.5">
 
-              <!-- 1. Google Sheet สำเนาโซนแยกตามโครงการ -->
+              <!-- 1. Google Sheet สำเนาโซนแยกตามไซต์ -->
               <div class="flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-emerald-50/80 border border-emerald-200">
                 <div class="flex-1 min-w-[200px] min-h-[40px] px-3.5 py-1.5 rounded-xl bg-white border border-emerald-300 text-xs sm:text-sm font-semibold text-emerald-900 flex items-center gap-2">
                   <i class="fa-brands fa-google text-emerald-600 shrink-0"></i>
-                  <span class="truncate">ชีตสำเนาแยกโครงการ:</span>
-                  <span id="gsheet-zone-sites-bound-count" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold shrink-0">ผูกแล้ว 0 โครงการ</span>
+                  <span class="truncate">ชีตสำเนาแยกไซต์:</span>
+                  <span id="gsheet-zone-sites-bound-count" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold shrink-0">ผูกแล้ว 0 ไซต์</span>
                 </div>
 
                 <button
                   type="button"
                   id="btn-sync-all-gsheet-zone-sites"
                   class="min-h-[40px] px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-1.5 transition cursor-pointer shrink-0"
-                  title="ไหลข้อมูลลง Google Sheet สำเนาของทุกโครงการที่ผูกไว้ (แยกแต่ละโครงการ ไม่รวมกัน)"
+                  title="ไหลข้อมูลลง Google Sheet สำเนาของทุกไซต์ที่ผูกไว้ (แยกแต่ละไซต์ ไม่รวมกัน)"
                 >
                   <i class="fa-solid fa-cloud-arrow-up"></i>
-                  <span>ไหลสำเนาทุกโครงการที่ผูก</span>
+                  <span>ไหลสำเนาทุกไซต์ที่ผูก</span>
                 </button>
 
                 <!-- Legacy single zone Google Sheet (shown only if already bound) -->
@@ -1336,22 +1336,22 @@
                 </div>
               </div>
 
-              <!-- 2. Google Sheet ใบเบิกแยกตามโครงการ -->
+              <!-- 2. Google Sheet ใบเบิกแยกตามไซต์ -->
               <div class="flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-teal-50/80 border border-teal-200">
                 <div class="flex-1 min-w-[200px] min-h-[40px] px-3.5 py-1.5 rounded-xl bg-white border border-teal-300 text-xs sm:text-sm font-semibold text-teal-900 flex items-center gap-2">
                   <i class="fa-brands fa-google text-teal-600 shrink-0"></i>
-                  <span class="truncate">ชีตใบเบิกแยกโครงการ:</span>
-                  <span id="gsheet-sites-bound-count" class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px] font-bold shrink-0">ผูกแล้ว 0 โครงการ</span>
+                  <span class="truncate">ชีตใบเบิกแยกไซต์:</span>
+                  <span id="gsheet-sites-bound-count" class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px] font-bold shrink-0">ผูกแล้ว 0 ไซต์</span>
                 </div>
 
                 <button
                   type="button"
                   id="btn-sync-all-gsheet-sites"
                   class="min-h-[40px] px-4 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 active:bg-teal-900 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-1.5 transition cursor-pointer shrink-0"
-                  title="ไหลข้อมูลลง Google Sheet ใบเบิกของทุกโครงการที่ผูกไว้ (แยกแต่ละโครงการ ไม่รวมกัน)"
+                  title="ไหลข้อมูลลง Google Sheet ใบเบิกของทุกไซต์ที่ผูกไว้ (แยกแต่ละไซต์ ไม่รวมกัน)"
                 >
                   <i class="fa-solid fa-cloud-arrow-up"></i>
-                  <span>ไหลใบเบิกทุกโครงการที่ผูก</span>
+                  <span>ไหลใบเบิกทุกไซต์ที่ผูก</span>
                 </button>
 
                 <!-- Legacy single billing Google Sheet (shown only if already bound) -->
@@ -1373,12 +1373,12 @@
 
             </div>
 
-            <!-- ปุ่มแยก Google Sheet สำเนา & ใบเบิกแต่ละโครงการ (ไม่เอารวม) -->
+            <!-- ปุ่มแยก Google Sheet สำเนา & ใบเบิกแต่ละไซต์ (ไม่เอารวม) -->
             <div id="gsheet-per-site-section" class="p-3 rounded-2xl bg-emerald-50/40 border border-emerald-200/90 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-900">
                   <i class="fa-brands fa-google text-emerald-600"></i>
-                  <span>ปุ่มแยกแต่ละโครงการ (Google Sheet — แยกทั้ง <span class="text-emerald-700">สำเนา</span> และ <span class="text-teal-700">ใบเบิก</span> ใครโครงการมัน ไม่รวมกัน)</span>
+                  <span>ปุ่มแยกแต่ละไซต์ (Google Sheet — แยกทั้ง <span class="text-emerald-700">สำเนา</span> และ <span class="text-teal-700">ใบเบิก</span> ใครไซต์มัน ไม่รวมกัน)</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                   <div class="relative">
@@ -1386,7 +1386,7 @@
                     <input
                       type="text"
                       id="gsheet-sites-search"
-                      placeholder="ค้นหาชื่อโครงการ..."
+                      placeholder="ค้นหาชื่อไซต์..."
                       class="w-44 sm:w-52 min-h-[30px] pl-7 pr-2.5 py-1 rounded-lg border border-emerald-300 bg-white text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     />
                   </div>
@@ -1395,7 +1395,7 @@
                     id="btn-gsheet-sites-toggle"
                     class="min-h-[30px] px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-semibold cursor-pointer transition"
                   >
-                    แสดงทุกโครงการ
+                    แสดงทุกไซต์
                   </button>
                 </div>
               </div>
@@ -1451,7 +1451,7 @@
                       0 รายการ
                     </span>
                   </div>
-                  <p class="text-xs text-slate-500">กรองตามโครงการ ประเภทงาน งวดวันที่ หรือค้นหา — กดแก้ไขจะพาไปหน้าบันทึกเที่ยววิ่งทันที</p>
+                  <p class="text-xs text-slate-500">กรองตามไซต์ ประเภทงาน งวดวันที่ หรือค้นหา — กดแก้ไขจะพาไปหน้าบันทึกเที่ยววิ่งทันที</p>
                 </div>
               </div>
 
@@ -1483,14 +1483,14 @@
             <!-- Filter Controls -->
           <div class="px-5 sm:px-6 py-4 bg-white border-b border-slate-200 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
-              <!-- Filter: ไซต์งาน / โครงการ -->
+              <!-- Filter: ไซต์ -->
               <div class="lg:col-span-3">
-                <label for="filter-site" class="block text-xs font-semibold text-slate-600 mb-1">โครงการ</label>
+                <label for="filter-site" class="block text-xs font-semibold text-slate-600 mb-1">ไซต์</label>
                 <select
                   id="filter-site"
                   class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 transition"
                 >
-                  <option value="">-- ทุกโครงการ --</option>
+                  <option value="">-- ทุกไซต์ --</option>
                 </select>
               </div>
 
@@ -1595,8 +1595,8 @@
                   <th class="py-3 px-3 text-center w-12">#</th>
                   <th class="py-3 px-3">วันที่ (พ.ศ.) / ประเภท</th>
                   <th class="py-3 px-3">คนขับ / ทะเบียนรถ</th>
-                  <th class="py-3 px-3">โครงการ / แผ่นงาน Excel</th>
-                  <th class="py-3 px-3">เส้นทาง (จาก → ถึง)</th>
+                  <th class="py-3 px-3">ไซต์ / แผ่นงาน Excel</th>
+                  <th class="py-3 px-3">แคมป์ (จาก → ถึง)</th>
                   <th class="py-3 px-3 text-center">เวลา &amp; ระยะเวลา</th>
                   <th class="py-3 px-3 text-center">ผู้โดยสาร</th>
                   <th class="py-3 px-3 text-right">ราคา/เที่ยว</th>
@@ -1679,7 +1679,7 @@
               <span>2. รายชื่อคนขับ</span>
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">
-              เพิ่มชื่อคนขับ และผูกทะเบียนรถ โครงการ เส้นทาง (จาก → ถึง) ที่วิ่งประจำ — หน้าบันทึกจะขึ้นแนะนำให้อัตโนมัติ (พิมพ์หรือเปลี่ยนเองได้ตลอด)
+              เพิ่มชื่อคนขับ และผูกทะเบียนรถ ไซต์ แคมป์ (จาก → ถึง) ที่วิ่งประจำ — หน้าบันทึกจะขึ้นแนะนำให้อัตโนมัติ (พิมพ์หรือเปลี่ยนเองได้ตลอด)
             </p>
           </div>
 
@@ -1709,13 +1709,13 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                 <div class="sm:col-span-4">
-                  <label for="input-worker-default-site" class="block text-xs font-semibold text-slate-700 mb-1">โครงการที่ผูก (ไม่บังคับ)</label>
+                  <label for="input-worker-default-site" class="block text-xs font-semibold text-slate-700 mb-1">ไซต์ที่ผูก (ไม่บังคับ)</label>
                   <input
                     type="text"
                     id="input-worker-default-site"
                     list="dl-bo-sites"
                     autocomplete="off"
-                    placeholder="เลือกหรือพิมพ์ชื่อโครงการ..."
+                    placeholder="เลือกหรือพิมพ์ชื่อไซต์..."
                     class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 transition"
                   />
                 </div>
@@ -1737,7 +1737,7 @@
                     id="input-worker-default-destination"
                     list="dl-bo-destinations"
                     autocomplete="off"
-                    placeholder="เว้นว่าง = ใช้โครงการที่ผูก"
+                    placeholder="เว้นว่าง = ใช้ไซต์ที่ผูก"
                     class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 transition"
                   />
                 </div>
@@ -1756,23 +1756,23 @@
             <div id="list-workers" class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden"></div>
             <div class="flex justify-end pt-1">
               <button type="button" data-goto-bo="sites" class="min-h-[40px] px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer">
-                <span>ถัดไป: เพิ่มโครงการ</span><i class="fa-solid fa-arrow-right"></i>
+                <span>ถัดไป: เพิ่มไซต์</span><i class="fa-solid fa-arrow-right"></i>
               </button>
             </div>
           </div>
             </section>
           </div>
 
-          <!-- PAGE 8: 3. โครงการ -->
+          <!-- PAGE 8: 3. ไซต์ -->
           <div id="page-bo-sites" data-page-section="bo-sites" class="hidden space-y-4">
             <section id="bo-panel-sites" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200">
             <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
               <i class="fa-solid fa-building text-amber-600"></i>
-              <span>3. โครงการ</span>
+              <span>3. ไซต์</span>
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">
-              เพิ่มโครงการที่จะวางบิล และผูกได้ <strong>หลายเส้นทาง / หลายจุดรับ</strong> ต่อ 1 โครงการ — หน้าบันทึกจะขึ้นปุ่มแนะนำครบทุกเส้นทางที่ผูกไว้ (เลือกหรือพิมพ์เองได้อิสระ)
+              เพิ่มไซต์ที่จะวางบิล และผูกได้ <strong>หลายแคมป์ / หลายจุดรับ</strong> ต่อ 1 ไซต์ — หน้าบันทึกจะขึ้นปุ่มแนะนำครบทุกแคมป์ที่ผูกไว้ (เลือกหรือพิมพ์เองได้อิสระ)
             </p>
           </div>
 
@@ -1780,11 +1780,11 @@
             <form id="form-add-site" class="p-4 rounded-xl bg-slate-50/90 border border-slate-200 space-y-3">
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                 <div class="sm:col-span-5">
-                  <label for="input-site-name" class="block text-xs font-semibold text-slate-600 mb-1">ชื่อโครงการ (แสดงบนใบเบิก) *</label>
+                  <label for="input-site-name" class="block text-xs font-semibold text-slate-600 mb-1">ชื่อไซต์ (แสดงบนใบเบิก) *</label>
                   <input
                     type="text"
                     id="input-site-name"
-                    placeholder="กรอกชื่อโครงการสำหรับวางบิล..."
+                    placeholder="กรอกชื่อไซต์สำหรับวางบิล..."
                     required
                     class="w-full min-h-[42px] px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 transition"
                   />
@@ -1804,15 +1804,15 @@
                     class="w-full min-h-[42px] px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
                   >
                     <i class="fa-solid fa-plus text-amber-400"></i>
-                    <span>เพิ่มโครงการ</span>
+                    <span>เพิ่มไซต์</span>
                   </button>
                 </div>
               </div>
 
-              <!-- ผูกหลายเส้นทาง / จุดรับต้นทาง (เลือกได้หลายรายการ) -->
+              <!-- ผูกหลายแคมป์ / จุดรับต้นทาง (เลือกได้หลายรายการ) -->
               <div class="pt-2.5 border-t border-slate-200/80 space-y-2">
                 <label for="input-site-default-origin" class="block text-xs font-semibold text-slate-700">
-                  <i class="fa-solid fa-route text-emerald-600 mr-1"></i>เส้นทาง / จุดรับที่ผูกกับโครงการนี้ (ผูกได้หลายเส้นทาง — ไม่บังคับ)
+                  <i class="fa-solid fa-route text-emerald-600 mr-1"></i>แคมป์ / จุดรับที่ผูกกับไซต์นี้ (ผูกได้หลายแคมป์ — ไม่บังคับ)
                 </label>
                 <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
                   <input
@@ -1820,7 +1820,7 @@
                     id="input-site-default-origin"
                     list="dl-bo-origins"
                     autocomplete="off"
-                    placeholder="พิมพ์หรือเลือกจุดรับ/เส้นทาง แล้วกด + เพิ่มเส้นทาง..."
+                    placeholder="พิมพ์หรือเลือกจุดรับ/แคมป์ แล้วกด + เพิ่มแคมป์..."
                     class="flex-1 min-w-[200px] min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 transition"
                   />
                   <button
@@ -1829,7 +1829,7 @@
                     class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer shrink-0"
                   >
                     <i class="fa-solid fa-plus"></i>
-                    <span>เพิ่มเส้นทาง</span>
+                    <span>เพิ่มแคมป์</span>
                   </button>
                 </div>
                 <div id="site-add-origins-tags" class="flex flex-wrap items-center gap-1.5"></div>
@@ -1840,23 +1840,23 @@
             <div id="list-sites" class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden"></div>
             <div class="flex justify-end pt-1">
               <button type="button" data-goto-bo="routes" class="min-h-[40px] px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer">
-                <span>ถัดไป: เพิ่มเส้นทาง</span><i class="fa-solid fa-arrow-right"></i>
+                <span>ถัดไป: เพิ่มแคมป์</span><i class="fa-solid fa-arrow-right"></i>
               </button>
             </div>
           </div>
             </section>
           </div>
 
-          <!-- PAGE 9: 4. เส้นทาง -->
+          <!-- PAGE 9: 4. แคมป์ -->
           <div id="page-bo-routes" data-page-section="bo-routes" class="hidden space-y-4">
             <section id="bo-panel-routes" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200">
             <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
               <i class="fa-solid fa-route text-emerald-600"></i>
-              <span>4. เส้นทาง</span>
+              <span>4. แคมป์</span>
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">
-              เพิ่มจุดรับต้นทาง และสามารถผูกปลายทางหรือโครงการที่วิ่งประจำได้ — หน้าบันทึกจะขึ้นแนะนำให้อัตโนมัติ (พิมพ์หรือเปลี่ยนเองได้อิสระ)
+              เพิ่มจุดรับต้นทาง และสามารถผูกปลายทางหรือไซต์ที่วิ่งประจำได้ — หน้าบันทึกจะขึ้นแนะนำให้อัตโนมัติ (พิมพ์หรือเปลี่ยนเองได้อิสระ)
             </p>
           </div>
 
@@ -1885,13 +1885,13 @@
                   />
                 </div>
                 <div class="sm:col-span-3">
-                  <label for="input-route-default-site" class="block text-xs font-semibold text-slate-700 mb-1">โครงการที่ผูก (ไม่บังคับ)</label>
+                  <label for="input-route-default-site" class="block text-xs font-semibold text-slate-700 mb-1">ไซต์ที่ผูก (ไม่บังคับ)</label>
                   <input
                     type="text"
                     id="input-route-default-site"
                     list="dl-bo-sites"
                     autocomplete="off"
-                    placeholder="เว้นว่าง หรือเลือกโครงการ..."
+                    placeholder="เว้นว่าง หรือเลือกไซต์..."
                     class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 transition"
                   />
                 </div>
@@ -1901,11 +1901,11 @@
                     class="w-full min-h-[42px] px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
                   >
                     <i class="fa-solid fa-plus text-amber-400"></i>
-                    <span>เพิ่มเส้นทาง</span>
+                    <span>เพิ่มแคมป์</span>
                   </button>
                 </div>
               </div>
-              <p class="text-[11px] text-slate-500">บังคับใส่เฉพาะ <strong>ต้นทาง (จุดรับ)</strong> — ส่วนปลายทางและโครงการผูกไว้เพื่อขึ้นแนะนำตอนบันทึกเที่ยววิ่งได้ (ไม่บังคับ)</p>
+              <p class="text-[11px] text-slate-500">บังคับใส่เฉพาะ <strong>ต้นทาง (จุดรับ)</strong> — ส่วนปลายทางและไซต์ผูกไว้เพื่อขึ้นแนะนำตอนบันทึกเที่ยววิ่งได้ (ไม่บังคับ)</p>
 
               <details id="route-advanced-details" class="rounded-xl bg-white border border-slate-200">
                 <summary class="cursor-pointer select-none px-3.5 py-2.5 text-xs font-semibold text-indigo-700">
@@ -2073,6 +2073,6 @@
   <!-- Vendored ExcelJS + Dual Export Engine + Main Frontend Logic -->
   <script src="/vendor/exceljs.min.js?v=6"></script>
   <script src="/excel-export.js?v=7"></script>
-  <script src="/app.js?v=25"></script>
+  <script src="/app.js?v=26"></script>
 </body>
 </html>

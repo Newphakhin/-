@@ -427,12 +427,12 @@
     dashboard: 'ภาพรวมระบบ • บริษัท จักรพงษ์ ขนส่ง (2003) จำกัด',
     entry: 'บันทึกเที่ยววิ่ง • เพิ่ม / แก้ไขข้อมูลการเดินทาง',
     logs: 'รายการเที่ยววิ่ง • ตารางประวัติและตัวกรอง',
-    excel: 'ไฟล์ Excel แยกโครงการ • สำเนา & ใบเบิก',
-    gsheet: 'Google Sheets ออนไลน์ • ไหลข้อมูลแยกโครงการ',
+    excel: 'ไฟล์ Excel แยกไซต์ • สำเนา & ใบเบิก',
+    gsheet: 'Google Sheets ออนไลน์ • ไหลข้อมูลแยกไซต์',
     'bo-vehicles': 'ตั้งค่าข้อมูลหลัก • 1. ทะเบียนรถ',
     'bo-workers': 'ตั้งค่าข้อมูลหลัก • 2. รายชื่อคนขับ',
-    'bo-sites': 'ตั้งค่าข้อมูลหลัก • 3. โครงการ & ผูกหลายเส้นทาง',
-    'bo-routes': 'ตั้งค่าข้อมูลหลัก • 4. เส้นทาง & แผ่นงาน Excel',
+    'bo-sites': 'ตั้งค่าข้อมูลหลัก • 3. ไซต์ & ผูกหลายแคมป์',
+    'bo-routes': 'ตั้งค่าข้อมูลหลัก • 4. แคมป์ & แผ่นงาน Excel',
     'bo-quota': 'ตั้งค่าระบบ • พื้นที่เก็บข้อมูล (Storage Quota)'
   };
 
@@ -665,7 +665,7 @@
     const activeS = state.sites.filter((x) => x.active).length;
     const activeR = state.routes.filter((x) => x.active).length;
 
-    $('stat-master-summary').textContent = `คนขับ ${activeW} • รถ ${activeV} • โครงการ ${activeS} • เส้นทาง ${activeR}`;
+    $('stat-master-summary').textContent = `คนขับ ${activeW} • รถ ${activeV} • ไซต์ ${activeS} • แคมป์ ${activeR}`;
     $('count-vehicles').textContent = String(state.vehicles.length);
     $('count-workers').textContent = String(state.workers.length);
     $('count-sites').textContent = String(state.sites.length);
@@ -674,8 +674,8 @@
     const missing = [];
     if (activeV === 0) missing.push('ทะเบียนรถ');
     if (activeW === 0) missing.push('รายชื่อคนขับ');
-    if (activeS === 0) missing.push('ไซต์งาน/โครงการ');
-    if (activeR === 0) missing.push('เส้นทาง');
+    if (activeS === 0) missing.push('ไซต์');
+    if (activeR === 0) missing.push('แคมป์');
 
     const hintBox = $('empty-master-hint');
     const hintText = $('empty-master-hint-text');
@@ -782,7 +782,7 @@
     const recPlate = worker && worker.default_vehicle ? worker.default_vehicle : '';
     const recPlateReason = recPlate ? `รถประจำของ ${worker.name}` : '';
 
-    // 2. โครงการแนะนำ (จากคนขับ -> จากเส้นทาง/จุดรับที่เลือก — รองรับหลายโครงการ)
+    // 2. ไซต์แนะนำ (จากคนขับ -> จากแคมป์/จุดรับที่เลือก — รองรับหลายไซต์)
     const recSites = [];
     const seenSites = new Set();
     const pushRecSite = (value, reason) => {
@@ -795,31 +795,31 @@
       pushRecSite(worker.default_site, `ผูกกับ ${worker.name}`);
     }
     if (matchedRoute && matchedRoute.default_site) {
-      pushRecSite(matchedRoute.default_site, `ผูกกับเส้นทาง ${matchedRoute.origin}`);
+      pushRecSite(matchedRoute.default_site, `ผูกกับแคมป์ ${matchedRoute.origin}`);
     }
     if (matchedRoute && matchedRoute.destination && state.sites.some((s) => s.site_name === matchedRoute.destination)) {
-      pushRecSite(matchedRoute.destination, `ผูกกับเส้นทาง ${matchedRoute.origin}`);
+      pushRecSite(matchedRoute.destination, `ผูกกับแคมป์ ${matchedRoute.origin}`);
     }
-    // หาโครงการทุกโครงการที่ผูกจุดรับตรงกับ originVal หรือ destVal
+    // หาไซต์ทุกไซต์ที่ผูกจุดรับตรงกับ originVal หรือ destVal
     const probeOrigins = [originVal, destVal].filter(Boolean);
     if (probeOrigins.length > 0) {
       for (const s of state.sites) {
         if (!s || !s.active) continue;
         const sOrigs = siteOriginsOf(s);
         const hit = probeOrigins.find((p) => sOrigs.includes(p));
-        if (hit) pushRecSite(s.site_name, `ผูกกับเส้นทาง ${hit}`);
+        if (hit) pushRecSite(s.site_name, `ผูกกับแคมป์ ${hit}`);
       }
       for (const r of state.routes) {
         if (!r || !r.active) continue;
         if (probeOrigins.includes(r.origin) && r.default_site) {
-          pushRecSite(r.default_site, `ผูกกับเส้นทาง ${r.origin}`);
+          pushRecSite(r.default_site, `ผูกกับแคมป์ ${r.origin}`);
         }
       }
     }
     const recSite = recSites[0] ? recSites[0].value : '';
     const recSiteReason = recSites[0] ? recSites[0].reason : '';
 
-    // 3. รวบรวมเส้นทางทั้งหมดที่ผูกไว้ (รองรับหลายเส้นทางต่อ 1 โครงการ!)
+    // 3. รวบรวมแคมป์ทั้งหมดที่ผูกไว้ (รองรับหลายแคมป์ต่อ 1 ไซต์!)
     const rawSiteBoundRoutes = [];
     const seenSiteBoundKey = new Set();
     const pushSiteBound = (orig, dest, reason) => {
@@ -841,11 +841,11 @@
           (r) => r.active && r.origin === orig && (r.default_site === siteObj.site_name || r.destination === siteObj.site_name)
         );
         const dest = (mr && mr.destination) || siteObj.site_name;
-        pushSiteBound(orig, dest, `ผูกกับโครงการ ${siteObj.site_name}`);
+        pushSiteBound(orig, dest, `ผูกกับไซต์ ${siteObj.site_name}`);
       }
     }
     for (const r of routesBySite) {
-      pushSiteBound(r.origin, r.destination || siteName, `ผูกกับโครงการ ${siteName}`);
+      pushSiteBound(r.origin, r.destination || siteName, `ผูกกับไซต์ ${siteName}`);
     }
 
     const rawRoutes = [];
@@ -875,13 +875,13 @@
       let fallbackDestReason = '';
       if (siteName) {
         fallbackDest = siteName;
-        fallbackDestReason = 'โครงการที่เลือก';
+        fallbackDestReason = 'ไซต์ที่เลือก';
       } else if (matchedRoute && matchedRoute.destination) {
         fallbackDest = matchedRoute.destination;
         fallbackDestReason = `ผูกกับจุดรับ ${matchedRoute.origin}`;
       } else if (effectiveDestForSite) {
         fallbackDest = effectiveDestForSite;
-        fallbackDestReason = worker ? `โครงการของ ${worker.name}` : 'โครงการที่เลือก';
+        fallbackDestReason = worker ? `ไซต์ของ ${worker.name}` : 'ไซต์ที่เลือก';
       }
       if (fallbackDest) pushRawRoute('', fallbackDest, fallbackDestReason);
     }
@@ -996,14 +996,14 @@
         const parts = [];
         if (s.zone_name) parts.push(`โซน: ${s.zone_name}`);
         const origs = siteOriginsOf(s);
-        if (origs.length === 1) parts.push(`เส้นทาง: ${origs[0]}`);
-        else if (origs.length > 1) parts.push(`เส้นทาง: ${origs.slice(0, 2).join(', ')}${origs.length > 2 ? ` +${origs.length - 2}` : ''}`);
+        if (origs.length === 1) parts.push(`แคมป์: ${origs[0]}`);
+        else if (origs.length > 1) parts.push(`แคมป์: ${origs.slice(0, 2).join(', ')}${origs.length > 2 ? ` +${origs.length - 2}` : ''}`);
         list.push({ value: s.site_name, sub: parts.join(' • ') });
       }
       return dedup(list);
     }
     if (id === 'form-origin') {
-      // เมื่อเลือกโครงการแล้ว ให้แสดงเฉพาะเส้นทางที่ผูกกับโครงการนั้นเท่านั้น (แต่ยังพิมพ์เองได้อิสระ)
+      // เมื่อเลือกไซต์แล้ว ให้แสดงเฉพาะแคมป์ที่ผูกกับไซต์นั้นเท่านั้น (แต่ยังพิมพ์เองได้อิสระ)
       if (rec.siteName) {
         const scoped = [];
         for (const rr of rec.recRoutes || []) {
@@ -1022,21 +1022,21 @@
       for (const r of activeRoutes) {
         list.push({
           value: r.origin,
-          sub: r.destination ? `→ ${r.destination}` : r.default_site ? `โครงการ: ${r.default_site}` : 'จุดรับ'
+          sub: r.destination ? `→ ${r.destination}` : r.default_site ? `ไซต์: ${r.default_site}` : 'จุดรับ'
         });
       }
       for (const s of activeSites) {
         for (const orig of siteOriginsOf(s)) {
-          list.push({ value: orig, sub: `จุดรับโครงการ: ${s.site_name}` });
+          list.push({ value: orig, sub: `จุดรับไซต์: ${s.site_name}` });
         }
       }
       for (const s of activeSites) {
-        list.push({ value: s.site_name, sub: 'โครงการ' });
+        list.push({ value: s.site_name, sub: 'ไซต์' });
       }
       return dedup(list);
     }
     if (id === 'form-destination') {
-      // เมื่อเลือกโครงการแล้ว ให้แสดงเฉพาะปลายทาง/เส้นทางที่ผูกกับโครงการนั้นเท่านั้น (แต่ยังพิมพ์เองได้อิสระ)
+      // เมื่อเลือกไซต์แล้ว ให้แสดงเฉพาะปลายทาง/แคมป์ที่ผูกกับไซต์นั้นเท่านั้น (แต่ยังพิมพ์เองได้อิสระ)
       if (rec.siteName) {
         const scoped = [];
         for (const rr of rec.recRoutes || []) {
@@ -1053,7 +1053,7 @@
         }
       }
       for (const s of activeSites) {
-        list.push({ value: s.site_name, sub: s.zone_name ? `โครงการ • โซน ${s.zone_name}` : 'โครงการ' });
+        list.push({ value: s.site_name, sub: s.zone_name ? `ไซต์ • โซน ${s.zone_name}` : 'ไซต์' });
       }
       for (const r of activeRoutes) {
         if (r.destination) list.push({ value: r.destination, sub: `จาก ${r.origin}` });
@@ -1110,17 +1110,17 @@
       if (list.length === 0) {
         if (all.length === 0 && isRouteScoped) {
           menu.innerHTML = curVal
-            ? `<div class="px-3.5 py-2.5 text-xs text-slate-600 text-center">โครงการ <strong>"${escapeHtml(selectedSite)}"</strong> ยังไม่ได้ผูกเส้นทาง — ใช้ข้อความที่พิมพ์เอง <strong>"${escapeHtml(curVal)}"</strong> ได้ทันที</div>`
-            : `<div class="px-3.5 py-2.5 text-xs text-slate-500 text-center">โครงการ <strong>"${escapeHtml(selectedSite)}"</strong> ยังไม่ได้ผูกเส้นทาง — พิมพ์ชื่อเส้นทางเองได้เลย</div>`;
+            ? `<div class="px-3.5 py-2.5 text-xs text-slate-600 text-center">ไซต์ <strong>"${escapeHtml(selectedSite)}"</strong> ยังไม่ได้ผูกแคมป์ — ใช้ข้อความที่พิมพ์เอง <strong>"${escapeHtml(curVal)}"</strong> ได้ทันที</div>`
+            : `<div class="px-3.5 py-2.5 text-xs text-slate-500 text-center">ไซต์ <strong>"${escapeHtml(selectedSite)}"</strong> ยังไม่ได้ผูกแคมป์ — พิมพ์ชื่อแคมป์เองได้เลย</div>`;
         } else {
           menu.innerHTML = all.length === 0
             ? '<div class="px-3.5 py-2.5 text-xs text-slate-400 text-center">ยังไม่มีรายการตั้งค่า — พิมพ์ข้อความเองได้เลย</div>'
-            : `<div class="px-3.5 py-2.5 text-xs text-slate-500 text-center">${isRouteScoped ? 'ไม่พบในเส้นทางที่ผูกกับโครงการนี้' : 'ไม่พบในรายการ'} — ใช้ข้อความที่พิมพ์เอง <strong>"${escapeHtml(curVal)}"</strong> ได้ทันที</div>`;
+            : `<div class="px-3.5 py-2.5 text-xs text-slate-500 text-center">${isRouteScoped ? 'ไม่พบในแคมป์ที่ผูกกับไซต์นี้' : 'ไม่พบในรายการ'} — ใช้ข้อความที่พิมพ์เอง <strong>"${escapeHtml(curVal)}"</strong> ได้ทันที</div>`;
         }
       } else {
         const scopeBanner = isRouteScoped
           ? `<div class="px-3 py-1.5 bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-600 flex items-center justify-between gap-2">
-              <span><i class="fa-solid fa-route text-emerald-600 mr-1"></i>เฉพาะที่ผูกกับโครงการ ${escapeHtml(selectedSite)}</span>
+              <span><i class="fa-solid fa-route text-emerald-600 mr-1"></i>เฉพาะที่ผูกกับไซต์ ${escapeHtml(selectedSite)}</span>
               <span class="text-[10px] text-slate-400 font-normal">พิมพ์ชื่ออื่นเองได้</span>
             </div>`
           : '';
@@ -1241,7 +1241,7 @@
         value: s.site_name,
         label: s.zone_name ? `${s.site_name} (โซน ${s.zone_name})` : s.site_name
       })),
-      '-- ทุกไซต์งาน / โครงการ --'
+      '-- ทุกไซต์ --'
     );
 
     // Back-office worker form default_vehicle dropdown
@@ -1254,7 +1254,7 @@
       '-- ยังไม่ผูกทะเบียนรถ --'
     );
 
-    // Back-office shared datalists (โครงการ, ต้นทาง, ปลายทาง)
+    // Back-office shared datalists (ไซต์, ต้นทาง, ปลายทาง)
     const fillDatalist = (dlId, values) => {
       const dl = $(dlId);
       if (!dl) return;
@@ -1294,7 +1294,7 @@
       btnCharter.className = 'min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1 text-slate-600 hover:text-slate-900 cursor-pointer';
       $('form-trip-type-hint').textContent = 'รับ-ส่งพนักงานประจำสายวิ่ง';
       $('form-passengers-hint').textContent = 'ไม่บังคับสำหรับงานเหมา';
-      $('form-price-hint').textContent = 'ดึงจากเส้นทาง หรือกรอกราคาเองได้';
+      $('form-price-hint').textContent = 'ดึงจากแคมป์ หรือกรอกราคาเองได้';
     }
     const autoRet = $('form-auto-return');
     if (autoRet && !state.editingLogId) {
@@ -1408,8 +1408,8 @@
     }
     if (siteEl) {
       siteEl.placeholder = recSite
-        ? `แนะนำ: ${recSite} (เลือกหรือพิมพ์โครงการอื่นได้)`
-        : 'เลือก หรือ พิมพ์ชื่อโครงการ...';
+        ? `แนะนำ: ${recSite} (เลือกหรือพิมพ์ไซต์อื่นได้)`
+        : 'เลือก หรือ พิมพ์ชื่อไซต์...';
     }
     if (origEl) {
       origEl.placeholder = recOrigin
@@ -1427,13 +1427,13 @@
       if (worker && (worker.default_vehicle || worker.default_site || worker.default_origin || worker.default_destination)) {
         const boundParts = [];
         if (worker.default_vehicle) boundParts.push(`รถ ${escapeHtml(worker.default_vehicle)}`);
-        if (worker.default_site) boundParts.push(`โครงการ ${escapeHtml(worker.default_site)}`);
+        if (worker.default_site) boundParts.push(`ไซต์ ${escapeHtml(worker.default_site)}`);
         if (worker.default_origin || worker.default_destination) {
           const rTxt =
             worker.default_origin && (worker.default_destination || worker.default_site)
               ? `${worker.default_origin} → ${worker.default_destination || worker.default_site}`
               : worker.default_origin || worker.default_destination;
-          boundParts.push(`เส้นทาง ${escapeHtml(rTxt)}`);
+          boundParts.push(`แคมป์ ${escapeHtml(rTxt)}`);
         }
         const needsApplyAll =
           (recPlate && plate !== recPlate) ||
@@ -1454,7 +1454,7 @@
           </span>
         `;
       } else {
-        wHint.textContent = 'เลือกจากดรอปดาวน์หรือพิมพ์เองได้ — ระบบแนะนำรถ โครงการ และเส้นทางที่ผูกไว้ให้';
+        wHint.textContent = 'เลือกจากดรอปดาวน์หรือพิมพ์เองได้ — ระบบแนะนำรถ ไซต์ และแคมป์ที่ผูกไว้ให้';
       }
     }
 
@@ -1480,7 +1480,7 @@
       }
     }
 
-    // 5. โครงการ — ป้ายแนะนำคลิกได้แบบเดียวกับทะเบียนรถ (รองรับหลายโครงการที่ผูกกับเส้นทางเดียวกัน)
+    // 5. ไซต์ — ป้ายแนะนำคลิกได้แบบเดียวกับทะเบียนรถ (รองรับหลายไซต์ที่ผูกกับแคมป์เดียวกัน)
     const recSites = rec.recSites || [];
     if (sHint) {
       const matchedSiteRec = recSites.some((rs) => rs.value === siteName);
@@ -1496,7 +1496,7 @@
           .join('');
         sHint.innerHTML = `
           <span class="inline-flex flex-wrap items-center gap-1.5">
-            <span class="text-amber-700 font-semibold"><i class="fa-solid fa-star text-[10px] mr-0.5"></i>แนะนำ (${recSites.length} โครงการ):</span>
+            <span class="text-amber-700 font-semibold"><i class="fa-solid fa-star text-[10px] mr-0.5"></i>แนะนำ (${recSites.length} ไซต์):</span>
             ${siteBtns}
           </span>
         `;
@@ -1508,17 +1508,17 @@
               class="px-2 py-0.5 rounded-md bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-bold text-[11px] cursor-pointer transition">
               ${escapeHtml(recSite)} (กดใช้)
             </button>
-            <span class="text-slate-500">${siteName ? 'หรือใช้โครงการที่พิมพ์นี้ต่อได้เลย' : 'หรือเลือก/พิมพ์โครงการอื่นได้'}</span>
+            <span class="text-slate-500">${siteName ? 'หรือใช้ไซต์ที่พิมพ์นี้ต่อได้เลย' : 'หรือเลือก/พิมพ์ไซต์อื่นได้'}</span>
           </span>
         `;
       } else if (recSite && matchedSiteRec) {
-        sHint.innerHTML = `<span class="text-emerald-700 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>ตรงกับโครงการที่ผูกไว้ (${escapeHtml(recSite)}) — พิมพ์หรือเปลี่ยนได้อิสระ</span>`;
+        sHint.innerHTML = `<span class="text-emerald-700 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>ตรงกับไซต์ที่ผูกไว้ (${escapeHtml(recSite)}) — พิมพ์หรือเปลี่ยนได้อิสระ</span>`;
       } else {
-        sHint.textContent = 'เลือกจากดรอปดาวน์หรือพิมพ์เองได้ — ระบบขึ้นแนะนำโครงการที่ผูกไว้ให้';
+        sHint.textContent = 'เลือกจากดรอปดาวน์หรือพิมพ์เองได้ — ระบบขึ้นแนะนำไซต์ที่ผูกไว้ให้';
       }
     }
 
-    // 6. เส้นทาง (จาก ↔ ถึง) — ป้ายแนะนำคลิกได้ครบทุกเส้นทางที่ผูกกับโครงการ/คนขับ
+    // 6. แคมป์ (จาก ↔ ถึง) — ป้ายแนะนำคลิกได้ครบทุกแคมป์ที่ผูกกับไซต์/คนขับ
     const recRoutes = (rec.recRoutes || []).filter((r) => r.orig || r.dest);
     if (rHint) {
       if (recRoutes.length > 1) {
@@ -1538,7 +1538,7 @@
           .join('');
         rHint.innerHTML = `
           <span class="inline-flex flex-wrap items-center gap-1.5">
-            <span class="text-amber-700 font-semibold"><i class="fa-solid fa-star text-[10px] mr-0.5"></i>เส้นทางที่ผูก (${recRoutes.length}):</span>
+            <span class="text-amber-700 font-semibold"><i class="fa-solid fa-star text-[10px] mr-0.5"></i>แคมป์ที่ผูก (${recRoutes.length}):</span>
             ${routeBtns}
             <span class="text-slate-500">คลิกเลือก หรือพิมพ์เองได้อิสระ</span>
           </span>
@@ -1577,15 +1577,15 @@
           }
           rHint.innerHTML = `
             <span class="inline-flex flex-wrap items-center gap-1.5">
-              <span class="text-amber-700 font-semibold"><i class="fa-solid fa-star text-[10px] mr-0.5"></i>แนะนำเส้นทาง:</span>
+              <span class="text-amber-700 font-semibold"><i class="fa-solid fa-star text-[10px] mr-0.5"></i>แนะนำแคมป์:</span>
               ${btns.join('')}
               <span class="text-slate-500">หรือพิมพ์/เลือกเองได้อิสระ</span>
             </span>
           `;
         } else if (hasAnyRec) {
-          rHint.innerHTML = `<span class="text-emerald-700 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>ตรงกับเส้นทางที่แนะนำ — พิมพ์หรือเปลี่ยนต้นทาง-ปลายทางได้อิสระ</span>`;
+          rHint.innerHTML = `<span class="text-emerald-700 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>ตรงกับแคมป์ที่แนะนำ — พิมพ์หรือเปลี่ยนต้นทาง-ปลายทางได้อิสระ</span>`;
         } else {
-          rHint.textContent = 'เลือกจากดรอปดาวน์หรือพิมพ์เองได้อิสระ — ระบบขึ้นแนะนำเส้นทางที่ผูกไว้ให้';
+          rHint.textContent = 'เลือกจากดรอปดาวน์หรือพิมพ์เองได้อิสระ — ระบบขึ้นแนะนำแคมป์ที่ผูกไว้ให้';
         }
       }
     }
@@ -1617,7 +1617,7 @@
       state.routes.find((r) => r.active && r.origin === destVal);
 
     if (route) {
-      // เติมเฉพาะเวลา/ราคา/ชื่อแผ่นงานที่ยังว่างอยู่ (ไม่บังคับเขียนทับต้นทาง-ปลายทางหรือโครงการ — ให้ขึ้นแนะนำแทน)
+      // เติมเฉพาะเวลา/ราคา/ชื่อแผ่นงานที่ยังว่างอยู่ (ไม่บังคับเขียนทับต้นทาง-ปลายทางหรือไซต์ — ให้ขึ้นแนะนำแทน)
       if (route.default_dep_time && !$('form-dep-time').value.trim()) {
         $('form-dep-time').value = route.default_dep_time;
       }
@@ -1652,7 +1652,7 @@
     const dest = destEl.value.trim();
 
     if (!orig && !dest) {
-      showToast('กรุณาเลือกเส้นทาง หรือกรอกต้นทางและปลายทางก่อนกดสลับ', 'warning');
+      showToast('กรุณาเลือกแคมป์ หรือกรอกต้นทางและปลายทางก่อนกดสลับ', 'warning');
       return;
     }
 
@@ -1999,7 +1999,7 @@
   function renderFilterSummaryLabel() {
     const f = getFilterParams();
     const parts = [];
-    if (f.site_name) parts.push(`โครงการ: ${f.site_name}`);
+    if (f.site_name) parts.push(`ไซต์: ${f.site_name}`);
     if (f.date_from || f.date_to) {
       parts.push(`ช่วงวันที่: ${f.date_from ? toBE(f.date_from) : '...'} - ${f.date_to ? toBE(f.date_to) : '...'}`);
     }
@@ -2177,7 +2177,7 @@
   async function handleClearAllLogs() {
     const ok = await confirmModal({
       title: 'ยืนยันการล้างประวัติการเดินทางทั้งหมด',
-      message: 'การดำเนินการนี้จะลบรายการบันทึกการเดินทาง (travel_logs) ทั้งหมดออกจากฐานข้อมูลอย่างถาวร (ข้อมูลหลักคนขับ รถ โครงการ เส้นทาง จะยังคงอยู่) แนะนำให้ส่งออกไฟล์ Excel สำรองก่อนดำเนินการ',
+      message: 'การดำเนินการนี้จะลบรายการบันทึกการเดินทาง (travel_logs) ทั้งหมดออกจากฐานข้อมูลอย่างถาวร (ข้อมูลหลักคนขับ รถ ไซต์ แคมป์ จะยังคงอยู่) แนะนำให้ส่งออกไฟล์ Excel สำรองก่อนดำเนินการ',
       confirmText: 'ล้างรายการทั้งหมด',
       danger: true
     });
@@ -2363,21 +2363,21 @@
     const billingHandlesMap = state.boundBillingHandlesBySite || {};
     const zoneBoundCount = Object.keys(zoneHandlesMap).length;
     const billingBoundCount = Object.keys(billingHandlesMap).length;
-    if (zoneCountBadge) zoneCountBadge.textContent = `ผูกแล้ว ${formatInt(zoneBoundCount)} โครงการ`;
-    if (billingCountBadge) billingCountBadge.textContent = `ผูกแล้ว ${formatInt(billingBoundCount)} โครงการ`;
+    if (zoneCountBadge) zoneCountBadge.textContent = `ผูกแล้ว ${formatInt(zoneBoundCount)} ไซต์`;
+    if (billingCountBadge) billingCountBadge.textContent = `ผูกแล้ว ${formatInt(billingBoundCount)} ไซต์`;
     if ($('menu-badge-excel')) $('menu-badge-excel').textContent = formatInt(zoneBoundCount + billingBoundCount);
     if (syncAllZoneBtn) {
-      syncAllZoneBtn.innerHTML = `<i class="fa-solid fa-file-arrow-down"></i><span>เขียนสำเนาทุกโครงการที่ผูก (${formatInt(zoneBoundCount)})</span>`;
+      syncAllZoneBtn.innerHTML = `<i class="fa-solid fa-file-arrow-down"></i><span>เขียนสำเนาทุกไซต์ที่ผูก (${formatInt(zoneBoundCount)})</span>`;
     }
     if (syncAllBillingBtn) {
-      syncAllBillingBtn.innerHTML = `<i class="fa-solid fa-file-invoice"></i><span>เขียนใบเบิกทุกโครงการที่ผูก (${formatInt(billingBoundCount)})</span>`;
+      syncAllBillingBtn.innerHTML = `<i class="fa-solid fa-file-invoice"></i><span>เขียนใบเบิกทุกไซต์ที่ผูก (${formatInt(billingBoundCount)})</span>`;
     }
 
     const logCounts = getLogCountBySite();
     const allProjects = getKnownProjectNames();
     const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
 
-    // เรียง: โครงการที่ผูกแล้วขึ้นก่อน -> โครงการที่มีเที่ยววิ่งในงวดนี้ -> ชื่อ ก-ฮ
+    // เรียง: ไซต์ที่ผูกแล้วขึ้นก่อน -> ไซต์ที่มีเที่ยววิ่งในงวดนี้ -> ชื่อ ก-ฮ
     const sorted = [...allProjects].sort((a, b) => {
       const ab = zoneHandlesMap[a] || billingHandlesMap[a] ? 1 : 0;
       const bb = zoneHandlesMap[b] || billingHandlesMap[b] ? 1 : 0;
@@ -2399,7 +2399,7 @@
         toggleBtn.classList.remove('hidden');
         toggleBtn.textContent = state.excelSitesShowAll
           ? `ย่อเฉพาะที่ผูก/มีเที่ยว (${important.length})`
-          : `แสดงทุกโครงการ (${sorted.length})`;
+          : `แสดงทุกไซต์ (${sorted.length})`;
       } else {
         toggleBtn.classList.add('hidden');
       }
@@ -2407,8 +2407,8 @@
 
     if (filtered.length === 0) {
       listEl.innerHTML = allProjects.length === 0
-        ? '<div class="col-span-full py-3 text-center text-xs text-slate-400">ยังไม่มีโครงการ — เพิ่มโครงการในหน้า "ตั้งค่า" ก่อน เพื่อผูกไฟล์สำเนาและใบเบิกแยกแต่ละโครงการ</div>'
-        : '<div class="col-span-full py-3 text-center text-xs text-slate-400">ไม่พบโครงการที่ค้นหา</div>';
+        ? '<div class="col-span-full py-3 text-center text-xs text-slate-400">ยังไม่มีไซต์ — เพิ่มไซต์ในหน้า "ตั้งค่า" ก่อน เพื่อผูกไฟล์สำเนาและใบเบิกแยกแต่ละไซต์</div>'
+        : '<div class="col-span-full py-3 text-center text-xs text-slate-400">ไม่พบไซต์ที่ค้นหา</div>';
       return;
     }
 
@@ -2453,7 +2453,7 @@
               ${trips > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold shrink-0">${formatInt(trips)} เที่ยว</span>` : ''}
             </div>
 
-            <!-- แถวสำเนาโซน (เฉพาะโครงการนี้) -->
+            <!-- แถวสำเนาโซน (เฉพาะไซต์นี้) -->
             <div class="p-2 rounded-lg bg-amber-50/70 border border-amber-200/80 space-y-1.5">
               <div class="flex items-center justify-between gap-1.5 min-w-0">
                 <div class="flex items-center gap-1.5 min-w-0">
@@ -2466,7 +2466,7 @@
                 </div>
                 ${
                   zHandle
-                    ? `<button type="button" data-excel-zone-site-unbind="${escapeHtml(siteName)}" title="ยกเลิกการผูกไฟล์สำเนาของโครงการนี้"
+                    ? `<button type="button" data-excel-zone-site-unbind="${escapeHtml(siteName)}" title="ยกเลิกการผูกไฟล์สำเนาของไซต์นี้"
                         class="w-6 h-6 rounded-md bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-amber-200 inline-flex items-center justify-center cursor-pointer shrink-0">
                         <i class="fa-solid fa-link-slash text-[10px]"></i>
                       </button>`
@@ -2480,18 +2480,18 @@
                 </button>
                 <button type="button" data-excel-zone-site-sync="${escapeHtml(siteName)}"
                   class="flex-1 min-h-[28px] px-2 py-1 rounded-lg ${zHandle ? 'bg-amber-600 hover:bg-amber-700 text-white' : 'bg-white/90 hover:bg-amber-600 hover:text-white text-amber-900 border border-amber-200'} text-[11px] font-semibold flex items-center justify-center gap-1 cursor-pointer transition"
-                  title="เขียนเฉพาะข้อมูลสำเนาของโครงการ ${escapeHtml(siteName)} ลงไฟล์ Excel">
+                  title="เขียนเฉพาะข้อมูลสำเนาของไซต์ ${escapeHtml(siteName)} ลงไฟล์ Excel">
                   <i class="fa-solid fa-file-arrow-down text-[10px]"></i><span>เขียนสำเนา</span>
                 </button>
                 <button type="button" data-excel-zone-site-dl="${escapeHtml(siteName)}"
                   class="min-h-[28px] px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold flex items-center justify-center gap-1 cursor-pointer transition shrink-0"
-                  title="ดาวน์โหลดไฟล์สำเนา (.xlsx) เฉพาะโครงการ ${escapeHtml(siteName)}">
+                  title="ดาวน์โหลดไฟล์สำเนา (.xlsx) เฉพาะไซต์ ${escapeHtml(siteName)}">
                   <i class="fa-solid fa-download text-[10px]"></i><span>โหลด</span>
                 </button>
               </div>
             </div>
 
-            <!-- แถวใบเบิก (เฉพาะโครงการนี้) -->
+            <!-- แถวใบเบิก (เฉพาะไซต์นี้) -->
             <div class="p-2 rounded-lg bg-sky-50/70 border border-sky-200/80 space-y-1.5">
               <div class="flex items-center justify-between gap-1.5 min-w-0">
                 <div class="flex items-center gap-1.5 min-w-0">
@@ -2504,7 +2504,7 @@
                 </div>
                 ${
                   bHandle
-                    ? `<button type="button" data-excel-site-unbind="${escapeHtml(siteName)}" title="ยกเลิกการผูกไฟล์ใบเบิกของโครงการนี้"
+                    ? `<button type="button" data-excel-site-unbind="${escapeHtml(siteName)}" title="ยกเลิกการผูกไฟล์ใบเบิกของไซต์นี้"
                         class="w-6 h-6 rounded-md bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-sky-200 inline-flex items-center justify-center cursor-pointer shrink-0">
                         <i class="fa-solid fa-link-slash text-[10px]"></i>
                       </button>`
@@ -2518,12 +2518,12 @@
                 </button>
                 <button type="button" data-excel-site-sync="${escapeHtml(siteName)}"
                   class="flex-1 min-h-[28px] px-2 py-1 rounded-lg ${bHandle ? 'bg-sky-600 hover:bg-sky-700 text-white' : 'bg-white/90 hover:bg-sky-600 hover:text-white text-sky-900 border border-sky-200'} text-[11px] font-semibold flex items-center justify-center gap-1 cursor-pointer transition"
-                  title="เขียนเฉพาะข้อมูลใบเบิกของโครงการ ${escapeHtml(siteName)} ลงไฟล์ Excel">
+                  title="เขียนเฉพาะข้อมูลใบเบิกของไซต์ ${escapeHtml(siteName)} ลงไฟล์ Excel">
                   <i class="fa-solid fa-file-arrow-down text-[10px]"></i><span>เขียนใบเบิก</span>
                 </button>
                 <button type="button" data-excel-site-dl="${escapeHtml(siteName)}"
                   class="min-h-[28px] px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-[11px] font-semibold flex items-center justify-center gap-1 cursor-pointer transition shrink-0"
-                  title="ดาวน์โหลดไฟล์ใบเบิก (.xlsx) เฉพาะโครงการ ${escapeHtml(siteName)}">
+                  title="ดาวน์โหลดไฟล์ใบเบิก (.xlsx) เฉพาะไซต์ ${escapeHtml(siteName)}">
                   <i class="fa-solid fa-download text-amber-400 text-[10px]"></i><span>โหลด</span>
                 </button>
               </div>
@@ -2682,7 +2682,7 @@
 
   function showFileLockedModal({ kind, siteName = '', handle, wb, suggestedName, onRetry }) {
     const cleanSite = String(siteName || '').trim();
-    const baseLabel = kind === 'billing' ? 'ใบเบิกโครงการ' : 'สำเนาโซน';
+    const baseLabel = kind === 'billing' ? 'ใบเบิกไซต์' : 'สำเนาโซน';
     const typeLabel = cleanSite ? `${baseLabel} (${cleanSite})` : baseLabel;
     openModal(
       `
@@ -2804,12 +2804,12 @@
     const fixedSite = String(fixedSiteName || '').trim();
     const kindThai = isBilling ? 'ใบเบิก' : 'สำเนา';
     const title = fixedSite
-      ? `ผูกไฟล์ Excel ${kindThai}เฉพาะโครงการ: ${fixedSite}`
+      ? `ผูกไฟล์ Excel ${kindThai}เฉพาะไซต์: ${fixedSite}`
       : isBilling
-        ? 'ผูกไฟล์ที่ 2: ใบเบิกโครงการ (.xlsx)'
+        ? 'ผูกไฟล์ที่ 2: ใบเบิกไซต์ (.xlsx)'
         : 'ผูกไฟล์ที่ 1: สำเนาโซน (.xlsx)';
     const desc = fixedSite
-      ? `เลือกไฟล์ .xlsx เดิม หรือสร้างไฟล์ใหม่เพื่อผูก${kindThai}ไว้เฉพาะโครงการ "${fixedSite}" (จะเขียนเฉพาะเที่ยววิ่งของโครงการนี้เท่านั้น ไม่รวมกับโครงการอื่น)`
+      ? `เลือกไฟล์ .xlsx เดิม หรือสร้างไฟล์ใหม่เพื่อผูก${kindThai}ไว้เฉพาะไซต์ "${fixedSite}" (จะเขียนเฉพาะเที่ยววิ่งของไซต์นี้เท่านั้น ไม่รวมกับไซต์อื่น)`
       : isBilling
         ? 'เลือกไฟล์ใบเบิกเดิมบนเครื่อง หรือสร้างไฟล์ใหม่ไว้ผูกกับระบบ เพื่อให้กดบันทึกข้อมูล (พร้อมโลโก้และสูตรคำนวณ) ลงไฟล์ได้ทันที'
         : 'เลือกไฟล์สำเนาโซนเดิมบนเครื่อง หรือสร้างไฟล์ใหม่ไว้ผูกกับระบบ เพื่อให้กดบันทึกข้อมูล (พร้อมสรุปเที่ยว COUNTIF/SUM) ลงไฟล์ได้ทันที';
@@ -2869,17 +2869,17 @@
             ? `
           <div class="p-3 rounded-xl ${isBilling ? 'bg-sky-50 border-sky-200 text-sky-950' : 'bg-amber-50 border-amber-200 text-amber-950'} border text-xs font-semibold flex items-center gap-2">
             <i class="fa-solid fa-building text-amber-500"></i>
-            <span>โครงการที่ผูก (${escapeHtml(kindThai)}): <strong>${escapeHtml(fixedSite)}</strong> (แยกเฉพาะโครงการนี้ ไม่รวมโครงการอื่น)</span>
+            <span>ไซต์ที่ผูก (${escapeHtml(kindThai)}): <strong>${escapeHtml(fixedSite)}</strong> (แยกเฉพาะไซต์นี้ ไม่รวมไซต์อื่น)</span>
           </div>
         `
             : isBilling
               ? `
           <div>
             <label for="m-bind-billing-site" class="block text-xs font-semibold text-slate-700 mb-1">
-              เลือกโครงการที่ต้องการผูกไฟล์ (แนะนำให้เลือกแยกแต่ละโครงการ)
+              เลือกไซต์ที่ต้องการผูกไฟล์ (แนะนำให้เลือกแยกแต่ละไซต์)
             </label>
             <select id="m-bind-billing-site" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-600">
-              <option value="">-- ใช้ตามตัวกรองโครงการบนหน้าเว็บ --</option>
+              <option value="">-- ใช้ตามตัวกรองไซต์บนหน้าเว็บ --</option>
               ${siteOptions
                 .map(
                   (s) =>
@@ -2961,7 +2961,7 @@
             await storeBoundHandle(chosenSite, handle);
             await updateBindingUI();
             closeModal();
-            const targetLabel = chosenSite ? `${kindThai}โครงการ "${chosenSite}"` : kindThai;
+            const targetLabel = chosenSite ? `${kindThai}ไซต์ "${chosenSite}"` : kindThai;
             if (perm !== 'granted') {
               showToast(
                 `ผูกไฟล์ "${handle.name}" ให้${targetLabel} แล้ว — กดปุ่มเขียนไฟล์ 1 ครั้งเพื่ออนุญาตสิทธิ์`,
@@ -3028,7 +3028,7 @@
             await updateBindingUI();
             closeModal();
             showToast(
-              `สร้างและผูกไฟล์${kindThai} "${handle.name}"${chosenSite ? ` สำหรับโครงการ "${chosenSite}"` : ''} สำเร็จ (${payload.wb.worksheets.length} ชีต, ${payload.logs.length} เที่ยว)`,
+              `สร้างและผูกไฟล์${kindThai} "${handle.name}"${chosenSite ? ` สำหรับไซต์ "${chosenSite}"` : ''} สำเร็จ (${payload.wb.worksheets.length} ชีต, ${payload.logs.length} เที่ยว)`,
               'success',
               4500
             );
@@ -3049,15 +3049,15 @@
     if (!handle) return;
     const kindThai = isZone ? 'สำเนา' : 'ใบเบิก';
     const ok = await confirmModal({
-      title: `ยกเลิกการผูกไฟล์${kindThai}โครงการ "${cleanSite}"`,
-      message: `ต้องการยกเลิกการผูกไฟล์ "${handle.name}" ออกจาก${kindThai}โครงการ "${cleanSite}" ใช่หรือไม่? (ไฟล์บนเครื่องของคุณจะไม่ถูกลบ)`,
+      title: `ยกเลิกการผูกไฟล์${kindThai}ไซต์ "${cleanSite}"`,
+      message: `ต้องการยกเลิกการผูกไฟล์ "${handle.name}" ออกจาก${kindThai}ไซต์ "${cleanSite}" ใช่หรือไม่? (ไฟล์บนเครื่องของคุณจะไม่ถูกลบ)`,
       confirmText: 'ยกเลิกการผูก'
     });
     if (!ok) return;
     delete map[cleanSite];
     await saveHandleToDb(siteHandleKey(kind, cleanSite), null);
     await updateBindingUI();
-    showToast(`ยกเลิกการผูกไฟล์${kindThai}ของโครงการ "${cleanSite}" เรียบร้อยแล้ว`, 'info');
+    showToast(`ยกเลิกการผูกไฟล์${kindThai}ของไซต์ "${cleanSite}" เรียบร้อยแล้ว`, 'info');
   }
 
   async function syncSiteExcelFile(kind, siteName, { interactive = true, triggerBtn = null } = {}) {
@@ -3083,7 +3083,7 @@
 
     try {
       const f = getFilterParams();
-      // กรองเฉพาะเที่ยววิ่งของโครงการนี้เท่านั้น ไม่รวมกับโครงการอื่น
+      // กรองเฉพาะเที่ยววิ่งของไซต์นี้เท่านั้น ไม่รวมกับไซต์อื่น
       const payload = isZone
         ? await buildZonePayload({
             siteName: cleanSite,
@@ -3102,14 +3102,14 @@
       });
       if (res.status === 'ok' && interactive) {
         showToast(
-          `เขียนไฟล์${kindThai}โครงการ "${cleanSite}" (${handle.name}) สำเร็จ (${payload.wb.worksheets.length} ชีต, ${payload.logs.length} เที่ยว)`,
+          `เขียนไฟล์${kindThai}ไซต์ "${cleanSite}" (${handle.name}) สำเร็จ (${payload.wb.worksheets.length} ชีต, ${payload.logs.length} เที่ยว)`,
           'success',
           4200
         );
       }
       return { ...res, siteName: cleanSite, name: handle.name, sheets: payload.wb.worksheets.length, count: payload.logs.length };
     } catch (err) {
-      if (interactive) showToast(`เขียนไฟล์${kindThai}โครงการ "${cleanSite}" ไม่สำเร็จ: ${err.message}`, 'error', 5000);
+      if (interactive) showToast(`เขียนไฟล์${kindThai}ไซต์ "${cleanSite}" ไม่สำเร็จ: ${err.message}`, 'error', 5000);
       return { status: 'error', siteName: cleanSite, error: err };
     } finally {
       if (triggerBtn && interactive) {
@@ -3125,14 +3125,14 @@
     const map = isZone ? state.boundZoneHandlesBySite : state.boundBillingHandlesBySite;
     const sites = Object.keys(map || {});
     if (sites.length === 0) {
-      showToast(`ยังไม่ได้ผูกไฟล์${kindThai} Excel ให้โครงการใด — กดปุ่ม "ผูก${kindThai}" ที่การ์ดโครงการด้านล่างก่อนครับ`, 'warning', 4500);
+      showToast(`ยังไม่ได้ผูกไฟล์${kindThai} Excel ให้ไซต์ใด — กดปุ่ม "ผูก${kindThai}" ที่การ์ดไซต์ด้านล่างก่อนครับ`, 'warning', 4500);
       return;
     }
     const btn = $(isZone ? 'btn-sync-all-excel-zone-sites' : 'btn-sync-all-excel-sites');
     const origHtml = btn ? btn.innerHTML : '';
     if (btn) {
       btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>กำลังเขียน${kindThai}ทุกโครงการ...</span>`;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>กำลังเขียน${kindThai}ทุกไซต์...</span>`;
     }
     try {
       const okNames = [];
@@ -3143,9 +3143,9 @@
         else if (r.status === 'error') failCount += 1;
       }
       if (okNames.length > 0) {
-        showToast(`เขียนไฟล์${kindThai}แยกสำเร็จครบ ${okNames.length} โครงการ: ${okNames.join(', ')}`, 'success', 5000);
+        showToast(`เขียนไฟล์${kindThai}แยกสำเร็จครบ ${okNames.length} ไซต์: ${okNames.join(', ')}`, 'success', 5000);
       } else if (failCount > 0) {
-        showToast(`ไม่สามารถเขียนไฟล์${kindThai}บางโครงการได้ กรุณาตรวจสอบว่าไม่ได้เปิดไฟล์ค้างไว้ใน Excel`, 'error', 5000);
+        showToast(`ไม่สามารถเขียนไฟล์${kindThai}บางไซต์ได้ กรุณาตรวจสอบว่าไม่ได้เปิดไฟล์ค้างไว้ใน Excel`, 'error', 5000);
       }
     } finally {
       if (btn) {
@@ -3159,7 +3159,7 @@
   async function unbindFile(kind) {
     const handle = kind === 'billing' ? state.boundBillingHandle : state.boundZoneHandle;
     if (!handle) return;
-    const label = kind === 'billing' ? 'ใบเบิกโครงการ' : 'สำเนาโซน';
+    const label = kind === 'billing' ? 'ใบเบิกไซต์' : 'สำเนาโซน';
     const ok = await confirmModal({
       title: `ยกเลิกการผูกไฟล์${label}`,
       message: `ต้องการยกเลิกการผูกไฟล์ "${handle.name}" ออกจากหน้าเว็บใช่หรือไม่? (ไฟล์บนเครื่องของคุณจะไม่ถูกลบ)`,
@@ -3356,14 +3356,14 @@
     const billingBySite = cfg.billing_by_site || {};
     const zoneBoundCount = Object.keys(zoneBySite).filter((k) => zoneBySite[k] && zoneBySite[k].url).length;
     const billingBoundCount = Object.keys(billingBySite).filter((k) => billingBySite[k] && billingBySite[k].url).length;
-    if (zoneCountBadge) zoneCountBadge.textContent = `ผูกแล้ว ${formatInt(zoneBoundCount)} โครงการ`;
-    if (billingCountBadge) billingCountBadge.textContent = `ผูกแล้ว ${formatInt(billingBoundCount)} โครงการ`;
+    if (zoneCountBadge) zoneCountBadge.textContent = `ผูกแล้ว ${formatInt(zoneBoundCount)} ไซต์`;
+    if (billingCountBadge) billingCountBadge.textContent = `ผูกแล้ว ${formatInt(billingBoundCount)} ไซต์`;
     if ($('menu-badge-gsheet')) $('menu-badge-gsheet').textContent = formatInt(zoneBoundCount + billingBoundCount);
     if (syncAllZoneBtn) {
-      syncAllZoneBtn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i><span>ไหลสำเนาทุกโครงการที่ผูก (${formatInt(zoneBoundCount)})</span>`;
+      syncAllZoneBtn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i><span>ไหลสำเนาทุกไซต์ที่ผูก (${formatInt(zoneBoundCount)})</span>`;
     }
     if (syncAllBillingBtn) {
-      syncAllBillingBtn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i><span>ไหลใบเบิกทุกโครงการที่ผูก (${formatInt(billingBoundCount)})</span>`;
+      syncAllBillingBtn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i><span>ไหลใบเบิกทุกไซต์ที่ผูก (${formatInt(billingBoundCount)})</span>`;
     }
 
     const logCounts = getLogCountBySite();
@@ -3393,7 +3393,7 @@
         toggleBtn.classList.remove('hidden');
         toggleBtn.textContent = state.gsheetSitesShowAll
           ? `ย่อเฉพาะที่ผูก/มีเที่ยว (${important.length})`
-          : `แสดงทุกโครงการ (${sorted.length})`;
+          : `แสดงทุกไซต์ (${sorted.length})`;
       } else {
         toggleBtn.classList.add('hidden');
       }
@@ -3401,8 +3401,8 @@
 
     if (filtered.length === 0) {
       listEl.innerHTML = allProjects.length === 0
-        ? '<div class="col-span-full py-3 text-center text-xs text-slate-400">ยังไม่มีโครงการ — เพิ่มโครงการในหน้า "ตั้งค่า" ก่อน เพื่อผูก Google Sheet สำเนาและใบเบิกแยกแต่ละโครงการ</div>'
-        : '<div class="col-span-full py-3 text-center text-xs text-slate-400">ไม่พบโครงการที่ค้นหา</div>';
+        ? '<div class="col-span-full py-3 text-center text-xs text-slate-400">ยังไม่มีไซต์ — เพิ่มไซต์ในหน้า "ตั้งค่า" ก่อน เพื่อผูก Google Sheet สำเนาและใบเบิกแยกแต่ละไซต์</div>'
+        : '<div class="col-span-full py-3 text-center text-xs text-slate-400">ไม่พบไซต์ที่ค้นหา</div>';
       return;
     }
 
@@ -3422,7 +3422,7 @@
               ${trips > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold shrink-0">${formatInt(trips)} เที่ยว</span>` : ''}
             </div>
 
-            <!-- ชีตสำเนา (เฉพาะโครงการนี้) -->
+            <!-- ชีตสำเนา (เฉพาะไซต์นี้) -->
             <div class="p-2 rounded-lg bg-emerald-50/70 border border-emerald-200/80 space-y-1.5">
               <div class="flex items-center justify-between gap-1.5 min-w-0">
                 <div class="flex items-center gap-1.5 min-w-0">
@@ -3435,7 +3435,7 @@
                 </div>
                 ${
                   zEntry && zEntry.sheet_url
-                    ? `<a href="${escapeHtml(zEntry.sheet_url)}" target="_blank" rel="noopener noreferrer" title="เปิด Google Sheet สำเนาโครงการ ${escapeHtml(siteName)}"
+                    ? `<a href="${escapeHtml(zEntry.sheet_url)}" target="_blank" rel="noopener noreferrer" title="เปิด Google Sheet สำเนาไซต์ ${escapeHtml(siteName)}"
                         class="w-6 h-6 rounded-md bg-white hover:bg-emerald-100 text-emerald-700 border border-emerald-200 inline-flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                       </a>`
@@ -3449,13 +3449,13 @@
                 </button>
                 <button type="button" data-gsheet-zone-site-sync="${escapeHtml(siteName)}"
                   class="flex-1 min-h-[28px] px-2 py-1 rounded-lg ${zEntry ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-white/90 hover:bg-emerald-600 hover:text-white text-emerald-900 border border-emerald-200'} text-[11px] font-semibold flex items-center justify-center gap-1 cursor-pointer transition"
-                  title="ไหลเฉพาะข้อมูลสำเนาของโครงการ ${escapeHtml(siteName)} ลง Google Sheet">
+                  title="ไหลเฉพาะข้อมูลสำเนาของไซต์ ${escapeHtml(siteName)} ลง Google Sheet">
                   <i class="fa-solid fa-cloud-arrow-up text-[10px]"></i><span>ไหลลงสำเนา</span>
                 </button>
               </div>
             </div>
 
-            <!-- ชีตใบเบิก (เฉพาะโครงการนี้) -->
+            <!-- ชีตใบเบิก (เฉพาะไซต์นี้) -->
             <div class="p-2 rounded-lg bg-teal-50/70 border border-teal-200/80 space-y-1.5">
               <div class="flex items-center justify-between gap-1.5 min-w-0">
                 <div class="flex items-center gap-1.5 min-w-0">
@@ -3468,7 +3468,7 @@
                 </div>
                 ${
                   bEntry && bEntry.sheet_url
-                    ? `<a href="${escapeHtml(bEntry.sheet_url)}" target="_blank" rel="noopener noreferrer" title="เปิด Google Sheet ใบเบิกโครงการ ${escapeHtml(siteName)}"
+                    ? `<a href="${escapeHtml(bEntry.sheet_url)}" target="_blank" rel="noopener noreferrer" title="เปิด Google Sheet ใบเบิกไซต์ ${escapeHtml(siteName)}"
                         class="w-6 h-6 rounded-md bg-white hover:bg-teal-100 text-teal-700 border border-teal-200 inline-flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                       </a>`
@@ -3482,7 +3482,7 @@
                 </button>
                 <button type="button" data-gsheet-site-sync="${escapeHtml(siteName)}"
                   class="flex-1 min-h-[28px] px-2 py-1 rounded-lg ${bEntry ? 'bg-teal-700 hover:bg-teal-800 text-white' : 'bg-white/90 hover:bg-teal-700 hover:text-white text-teal-900 border border-teal-200'} text-[11px] font-semibold flex items-center justify-center gap-1 cursor-pointer transition"
-                  title="ไหลเฉพาะข้อมูลใบเบิกของโครงการ ${escapeHtml(siteName)} ลง Google Sheet">
+                  title="ไหลเฉพาะข้อมูลใบเบิกของไซต์ ${escapeHtml(siteName)} ลง Google Sheet">
                   <i class="fa-solid fa-cloud-arrow-up text-[10px]"></i><span>ไหลลงใบเบิก</span>
                 </button>
               </div>
@@ -3608,16 +3608,16 @@
       const perSiteCount = Object.keys(cfg.billing_by_site || {}).length;
       const zoneSummary =
         perSiteZoneCount > 0
-          ? `สำเนาแยกโครงการ: ${perSiteZoneCount} โครงการ` + (cfg.zone_url ? ` + ชีตรวมเดิม (${cfg.zone_name || 'ผูกแล้ว'})` : '')
+          ? `สำเนาแยกไซต์: ${perSiteZoneCount} ไซต์` + (cfg.zone_url ? ` + ชีตรวมเดิม (${cfg.zone_name || 'ผูกแล้ว'})` : '')
           : cfg.zone_url
             ? `สำเนา: ${cfg.zone_name || 'ผูกแล้ว'}`
-            : 'สำเนาแยกโครงการ: ยังไม่ผูก';
+            : 'สำเนาแยกไซต์: ยังไม่ผูก';
       const billingSummary =
         perSiteCount > 0
-          ? `ใบเบิกแยกโครงการ: ${perSiteCount} โครงการ` + (cfg.billing_url ? ` + ชีตรวมเดิม (${cfg.billing_name || 'ผูกแล้ว'})` : '')
+          ? `ใบเบิกแยกไซต์: ${perSiteCount} ไซต์` + (cfg.billing_url ? ` + ชีตรวมเดิม (${cfg.billing_name || 'ผูกแล้ว'})` : '')
           : cfg.billing_url
             ? `ใบเบิก: ${cfg.billing_name || 'ผูกแล้ว'}`
-            : 'ใบเบิกแยกโครงการ: ยังไม่ผูก';
+            : 'ใบเบิกแยกไซต์: ยังไม่ผูก';
       const boundSummary = [
         zoneSummary,
         billingSummary,
@@ -3651,9 +3651,9 @@
     const siteMap = isBilling ? cfg.billing_by_site : cfg.zone_by_site;
     const perSiteEntry = fixedSite && siteMap ? siteMap[fixedSite] : null;
     const title = fixedSite
-      ? `ผูก Google Sheet ${kindThai}เฉพาะโครงการ: ${fixedSite}`
+      ? `ผูก Google Sheet ${kindThai}เฉพาะไซต์: ${fixedSite}`
       : isBilling
-        ? 'ผูก Google Sheets ใบเบิกโครงการ'
+        ? 'ผูก Google Sheets ใบเบิกไซต์'
         : 'ผูก Google Sheets สำเนาโซน';
     const curUrl = fixedSite
       ? ((perSiteEntry && perSiteEntry.url) || '')
@@ -3682,7 +3682,7 @@
           </div>
           <div>
             <h3 class="text-base font-bold text-slate-900">${escapeHtml(title)}</h3>
-            <p class="text-xs text-slate-500">${fixedSite ? `ไหลเฉพาะข้อมูล${kindThai}ของโครงการ "${escapeHtml(fixedSite)}" เท่านั้น ไม่รวมกับโครงการอื่น` : 'ตั้งค่าครั้งเดียว ใช้ร่วมกันได้ทุกเครื่องทั้งคอมพิวเตอร์และมือถือ'}</p>
+            <p class="text-xs text-slate-500">${fixedSite ? `ไหลเฉพาะข้อมูล${kindThai}ของไซต์ "${escapeHtml(fixedSite)}" เท่านั้น ไม่รวมกับไซต์อื่น` : 'ตั้งค่าครั้งเดียว ใช้ร่วมกันได้ทุกเครื่องทั้งคอมพิวเตอร์และมือถือ'}</p>
           </div>
         </div>
 
@@ -3720,17 +3720,17 @@
               ? `
             <div class="p-3 rounded-xl ${isBilling ? 'bg-teal-50 border-teal-200 text-teal-950' : 'bg-emerald-50 border-emerald-200 text-emerald-950'} border text-xs font-semibold flex items-center gap-2">
               <i class="fa-solid fa-building text-amber-500"></i>
-              <span>โครงการที่ผูก (${escapeHtml(kindThai)}): <strong>${escapeHtml(fixedSite)}</strong> (แยกชีตเฉพาะโครงการนี้ ไม่รวมโครงการอื่น)</span>
+              <span>ไซต์ที่ผูก (${escapeHtml(kindThai)}): <strong>${escapeHtml(fixedSite)}</strong> (แยกชีตเฉพาะไซต์นี้ ไม่รวมไซต์อื่น)</span>
             </div>
           `
               : isBilling
                 ? `
             <div>
               <label for="m-gs-billing-site" class="block text-xs font-semibold text-slate-700 mb-1">
-                ผูกกับโครงการประจำชีต (แนะนำ — ป้องกันไหลทับข้ามโครงการ)
+                ผูกกับไซต์ประจำชีต (แนะนำ — ป้องกันไหลทับข้ามไซต์)
               </label>
               <select id="m-gs-billing-site" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-                <option value="">-- ตามตัวกรองโครงการหน้าเว็บ --</option>
+                <option value="">-- ตามตัวกรองไซต์หน้าเว็บ --</option>
                 ${siteOptions
                   .map((s) => `<option value="${escapeHtml(s)}" ${s === curSite ? 'selected' : ''}>${escapeHtml(s)}</option>`)
                   .join('')}
@@ -3864,7 +3864,7 @@
                     },
                     record_history: true,
                     history_kind: kind,
-                    history_note: `ยกเลิกการผูก Google Sheet ${kindThai}โครงการ ${fixedSite}`
+                    history_note: `ยกเลิกการผูก Google Sheet ${kindThai}ไซต์ ${fixedSite}`
                   }
                 : isBilling
                   ? {
@@ -3874,7 +3874,7 @@
                       billing_site: '',
                       record_history: true,
                       history_kind: 'billing',
-                      history_note: 'ยกเลิกการผูก Google Sheet ใบเบิกโครงการ'
+                      history_note: 'ยกเลิกการผูก Google Sheet ใบเบิกไซต์'
                     }
                   : {
                       zone_url: '',
@@ -4011,7 +4011,7 @@
                 : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-check mr-0.5"></i>สำเร็จ</span>';
 
           const metaParts = [];
-          if (item.site_name) metaParts.push(`โครงการ: ${escapeHtml(item.site_name)}`);
+          if (item.site_name) metaParts.push(`ไซต์: ${escapeHtml(item.site_name)}`);
           if (item.date_from || item.date_to) {
             metaParts.push(`ช่วงวันที่: ${escapeHtml(item.date_from ? toBE(item.date_from) : '...')} - ${escapeHtml(item.date_to ? toBE(item.date_to) : '...')}`);
           }
@@ -4260,7 +4260,7 @@
       renderGoogleSheetsUI();
 
       const labelTarget = fixedSite
-        ? `${kindThai}โครงการ "${fixedSite}" (${res.spreadsheetName || kindThai})`
+        ? `${kindThai}ไซต์ "${fixedSite}" (${res.spreadsheetName || kindThai})`
         : `"${res.spreadsheetName || (isBilling ? 'ใบเบิก' : 'สำเนาโซน')}"`;
       if (interactive) {
         if (isBilling && res.scriptVersion !== LATEST_APPS_SCRIPT_VERSION) {
@@ -4296,14 +4296,14 @@
     const bySite = (state.gsheet && (isZone ? state.gsheet.zone_by_site : state.gsheet.billing_by_site)) || {};
     const sites = Object.keys(bySite).filter((s) => bySite[s] && bySite[s].url);
     if (sites.length === 0) {
-      showToast(`ยังไม่ได้ผูก Google Sheet ${kindThai}ให้โครงการใด — กดปุ่ม "ผูกชีต${kindThai}" ที่การ์ดโครงการด้านล่างก่อนครับ`, 'warning', 4500);
+      showToast(`ยังไม่ได้ผูก Google Sheet ${kindThai}ให้ไซต์ใด — กดปุ่ม "ผูกชีต${kindThai}" ที่การ์ดไซต์ด้านล่างก่อนครับ`, 'warning', 4500);
       return;
     }
     const btn = $(isZone ? 'btn-sync-all-gsheet-zone-sites' : 'btn-sync-all-gsheet-sites');
     const origHtml = btn ? btn.innerHTML : '';
     if (btn) {
       btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>กำลังไหล${kindThai}ทุกโครงการ...</span>`;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>กำลังไหล${kindThai}ทุกไซต์...</span>`;
     }
     try {
       const okNames = [];
@@ -4312,9 +4312,9 @@
         if (r.status === 'ok') okNames.push(sName);
       }
       if (okNames.length > 0) {
-        showToast(`ไหลลง Google Sheet ${kindThai}แยกสำเร็จครบ ${okNames.length} โครงการ: ${okNames.join(', ')}`, 'success', 5000);
+        showToast(`ไหลลง Google Sheet ${kindThai}แยกสำเร็จครบ ${okNames.length} ไซต์: ${okNames.join(', ')}`, 'success', 5000);
       } else {
-        showToast(`ไม่สามารถไหลลง Google Sheet ${kindThai}บางโครงการได้ กรุณาตรวจสอบในบันทึกประวัติการไหล`, 'error', 5000);
+        showToast(`ไม่สามารถไหลลง Google Sheet ${kindThai}บางไซต์ได้ กรุณาตรวจสอบในบันทึกประวัติการไหล`, 'error', 5000);
       }
     } finally {
       if (btn) {
@@ -4359,7 +4359,7 @@
     const { wb, filename, logs } = await buildZonePayload({ siteName, dateFrom, dateTo });
     await downloadWorkbook(wb, filename);
     showToast(
-      `ส่งออกไฟล์สำเนาโครงการ "${siteName}" สำเร็จ: ${filename} (${wb.worksheets.length} ชีต, ${logs.length} เที่ยว)`,
+      `ส่งออกไฟล์สำเนาไซต์ "${siteName}" สำเร็จ: ${filename} (${wb.worksheets.length} ชีต, ${logs.length} เที่ยว)`,
       'success',
       4500
     );
@@ -4392,7 +4392,7 @@
     const { wb, filename, logs } = await buildBillingPayload({ siteName, dateFrom, dateTo, issueDate });
     await downloadWorkbook(wb, filename);
     showToast(
-      `ส่งออกไฟล์ใบเบิกโครงการสำเร็จ: ${filename} (${wb.worksheets.length} ชีต, ${logs.length} เที่ยว)`,
+      `ส่งออกไฟล์ใบเบิกไซต์สำเร็จ: ${filename} (${wb.worksheets.length} ชีต, ${logs.length} เที่ยว)`,
       'success',
       4500
     );
@@ -4420,7 +4420,7 @@
             <i class="fa-solid fa-file-invoice-dollar"></i>
           </div>
           <div>
-            <h3 class="text-base font-bold text-slate-900">ส่งออกไฟล์ใบเบิกโครงการ (.xlsx)</h3>
+            <h3 class="text-base font-bold text-slate-900">ส่งออกไฟล์ใบเบิกไซต์ (.xlsx)</h3>
             <p class="text-xs text-slate-500 mt-0.5">
               สร้างชีต "ใบเบิก" พร้อมโลโก้ CKP สูตรคำนวณ และชีตแนบท้ายตัดหน้าอัตโนมัติแผ่นละ 30 แถว (A4 แนวตั้ง)
             </p>
@@ -4430,10 +4430,10 @@
         <form id="modal-billing-form" class="space-y-3.5">
           <div>
             <label for="modal-billing-site" class="block text-xs font-semibold text-slate-700 mb-1">
-              โครงการที่วางบิล (site_name)
+              ไซต์ที่วางบิล (site_name)
             </label>
             <select id="modal-billing-site" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900">
-              <option value="">-- ทุกโครงการในช่วงวันที่เลือก --</option>
+              <option value="">-- ทุกไซต์ในช่วงวันที่เลือก --</option>
               ${siteOptions
                 .map(
                   (s) =>
@@ -4561,7 +4561,7 @@
   function renderWorkersList() {
     const el = $('list-workers');
     if (state.workers.length === 0) {
-      el.innerHTML = '<div class="py-10 text-center text-xs text-slate-400">ยังไม่มีคนขับ — พิมพ์ชื่อในช่องด้านบน เลือกผูกทะเบียนรถ/โครงการ/เส้นทาง แล้วกด "เพิ่มคนขับ"</div>';
+      el.innerHTML = '<div class="py-10 text-center text-xs text-slate-400">ยังไม่มีคนขับ — พิมพ์ชื่อในช่องด้านบน เลือกผูกทะเบียนรถ/ไซต์/แคมป์ แล้วกด "เพิ่มคนขับ"</div>';
       return;
     }
     el.innerHTML = state.workers
@@ -4646,7 +4646,7 @@
     const clean = [...new Set((selectedList || []).map((x) => String(x || '').trim()).filter(Boolean))];
     if (tagsEl) {
       if (clean.length === 0) {
-        tagsEl.innerHTML = '<span class="text-[11px] text-slate-400">ยังไม่ได้ผูกเส้นทาง — กดเลือกจากรายการด้านล่าง หรือพิมพ์แล้วกด "+ เพิ่มเส้นทาง"</span>';
+        tagsEl.innerHTML = '<span class="text-[11px] text-slate-400">ยังไม่ได้ผูกแคมป์ — กดเลือกจากรายการด้านล่าง หรือพิมพ์แล้วกด "+ เพิ่มแคมป์"</span>';
       } else {
         tagsEl.innerHTML = clean
           .map(
@@ -4654,7 +4654,7 @@
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-semibold">
               <i class="fa-solid fa-route text-[10px] text-emerald-700"></i>
               <span>${escapeHtml(orig)}</span>
-              <button type="button" ${removeAttr}="${escapeHtml(orig)}" title="เอาเส้นทางนี้ออก"
+              <button type="button" ${removeAttr}="${escapeHtml(orig)}" title="เอาแคมป์นี้ออก"
                 class="w-4 h-4 rounded-full hover:bg-emerald-200 text-emerald-800 inline-flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-xmark text-[10px]"></i>
               </button>
@@ -4671,7 +4671,7 @@
       } else {
         const selectedSet = new Set(clean);
         quickEl.innerHTML =
-          '<span class="text-[11px] text-slate-500 font-medium mr-1">คลิกเลือกเส้นทางด่วน:</span>' +
+          '<span class="text-[11px] text-slate-500 font-medium mr-1">คลิกเลือกแคมป์ด่วน:</span>' +
           choices
             .map((orig) => {
               const active = selectedSet.has(orig);
@@ -4703,7 +4703,7 @@
     renderAddSiteOriginPicker();
     const el = $('list-sites');
     if (state.sites.length === 0) {
-      el.innerHTML = '<div class="py-10 text-center text-xs text-slate-400">ยังไม่มีโครงการ — พิมพ์ชื่อโครงการในช่องด้านบน แล้วกด "เพิ่มโครงการ"</div>';
+      el.innerHTML = '<div class="py-10 text-center text-xs text-slate-400">ยังไม่มีไซต์ — พิมพ์ชื่อไซต์ในช่องด้านบน แล้วกด "เพิ่มไซต์"</div>';
       return;
     }
     el.innerHTML = state.sites
@@ -4732,10 +4732,10 @@
             ${s.active ? '' : '<span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-semibold">ปิดใช้งาน</span>'}
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" data-bo="edit-site" data-id="${s.id}" title="ผูกหรือแก้ไขเส้นทางของโครงการนี้"
+            <button type="button" data-bo="edit-site" data-id="${s.id}" title="ผูกหรือแก้ไขแคมป์ของไซต์นี้"
               class="min-h-[32px] px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition">
               <i class="fa-solid fa-route text-[10px]"></i>
-              <span>${allOrigins.length > 0 ? `เส้นทาง (${allOrigins.length})` : '+ ผูกเส้นทาง'}</span>
+              <span>${allOrigins.length > 0 ? `แคมป์ (${allOrigins.length})` : '+ ผูกแคมป์'}</span>
             </button>
             <button type="button" data-bo="toggle-site" data-id="${s.id}" title="${s.active ? 'ปิดใช้งาน' : 'เปิดใช้งาน'}"
               class="w-8 h-8 rounded-lg ${s.active ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-200 text-slate-600 border-slate-300'} border inline-flex items-center justify-center cursor-pointer">
@@ -4759,7 +4759,7 @@
   function renderRoutesList() {
     const el = $('list-routes');
     if (state.routes.length === 0) {
-      el.innerHTML = '<div class="py-10 text-center text-xs text-slate-400">ยังไม่มีเส้นทาง — พิมพ์ชื่อต้นทาง (จุดรับ) ด้านบน แล้วกด "เพิ่มเส้นทาง"</div>';
+      el.innerHTML = '<div class="py-10 text-center text-xs text-slate-400">ยังไม่มีแคมป์ — พิมพ์ชื่อต้นทาง (จุดรับ) ด้านบน แล้วกด "เพิ่มแคมป์"</div>';
       return;
     }
     el.innerHTML = state.routes
@@ -4774,7 +4774,7 @@
               </span>
               ${
                 r.default_site
-                  ? `<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-[11px] font-semibold"><i class="fa-solid fa-building text-[10px] mr-1"></i>โครงการ: ${escapeHtml(r.default_site)}</span>`
+                  ? `<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-[11px] font-semibold"><i class="fa-solid fa-building text-[10px] mr-1"></i>ไซต์: ${escapeHtml(r.default_site)}</span>`
                   : ''
               }
               ${
@@ -4883,7 +4883,7 @@
       if ($('input-site-default-origin')) $('input-site-default-origin').value = '';
       state.newSiteOrigins = [];
       renderAddSiteOriginPicker();
-      showToast(`เพิ่มไซต์งาน/โครงการ "${site_name}" เรียบร้อยแล้ว`, 'success');
+      showToast(`เพิ่มไซต์ "${site_name}" เรียบร้อยแล้ว`, 'success');
       await loadMasterData();
     } catch (err) {
       showToast(err.message, 'error');
@@ -4911,7 +4911,7 @@
     try {
       await apiFetch('/api/master/routes', { method: 'POST', body: JSON.stringify(payload) });
       $('form-add-route').reset();
-      showToast(`เพิ่มเส้นทาง "${origin}" เรียบร้อยแล้ว`, 'success');
+      showToast(`เพิ่มแคมป์ "${origin}" เรียบร้อยแล้ว`, 'success');
       await loadMasterData();
     } catch (err) {
       showToast(err.message, 'error');
@@ -4983,8 +4983,8 @@
               </select>
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-xs font-semibold text-slate-700 mb-1">โครงการที่ผูกประจำ (ไม่บังคับ)</label>
-              <input type="text" id="m-worker-site" list="dl-bo-sites" autocomplete="off" value="${escapeHtml(w.default_site || '')}" placeholder="เลือกหรือพิมพ์ชื่อโครงการ..."
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ไซต์ที่ผูกประจำ (ไม่บังคับ)</label>
+              <input type="text" id="m-worker-site" list="dl-bo-sites" autocomplete="off" value="${escapeHtml(w.default_site || '')}" placeholder="เลือกหรือพิมพ์ชื่อไซต์..."
                 class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
             </div>
             <div>
@@ -4994,7 +4994,7 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">ปลายทาง / ถึง ที่ผูก (ไม่บังคับ)</label>
-              <input type="text" id="m-worker-dest" list="dl-bo-destinations" autocomplete="off" value="${escapeHtml(w.default_destination || '')}" placeholder="เว้นว่าง = ใช้โครงการที่ผูก"
+              <input type="text" id="m-worker-dest" list="dl-bo-destinations" autocomplete="off" value="${escapeHtml(w.default_destination || '')}" placeholder="เว้นว่าง = ใช้ไซต์ที่ผูก"
                 class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
             </div>
           </div>
@@ -5036,10 +5036,10 @@
     openModal(
       `
       <div class="p-5 sm:p-6 space-y-4">
-        <h3 class="text-base font-bold text-slate-900">แก้ไขโครงการ &amp; ผูกเส้นทาง (ผูกได้หลายเส้นทาง)</h3>
+        <h3 class="text-base font-bold text-slate-900">แก้ไขไซต์ &amp; ผูกแคมป์ (ผูกได้หลายแคมป์)</h3>
         <form id="modal-edit-form" class="space-y-3.5">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อโครงการ / ไซต์งาน (site_name) *</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อไซต์ (site_name) *</label>
             <input type="text" id="m-site-name" value="${escapeHtml(s.site_name)}" required
               class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
           </div>
@@ -5050,10 +5050,10 @@
           </div>
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
             <label for="m-site-origin" class="block text-xs font-semibold text-slate-700">
-              <i class="fa-solid fa-route text-emerald-600 mr-1"></i>เส้นทาง / จุดรับที่ผูกกับโครงการนี้ (เลือกได้หลายเส้นทาง)
+              <i class="fa-solid fa-route text-emerald-600 mr-1"></i>แคมป์ / จุดรับที่ผูกกับไซต์นี้ (เลือกได้หลายแคมป์)
             </label>
             <div class="flex items-center gap-2">
-              <input type="text" id="m-site-origin" list="dl-bo-origins" autocomplete="off" placeholder="พิมพ์หรือเลือกจุดรับ/เส้นทาง แล้วกด + เพิ่ม..."
+              <input type="text" id="m-site-origin" list="dl-bo-origins" autocomplete="off" placeholder="พิมพ์หรือเลือกจุดรับ/แคมป์ แล้วกด + เพิ่ม..."
                 class="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
               <button type="button" id="m-site-origin-add"
                 class="min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1 cursor-pointer shrink-0">
@@ -5158,7 +5158,7 @@
               if (migrated) await updateBindingUI();
             }
             closeModal();
-            showToast('อัปเดตไซต์งาน/โครงการเรียบร้อยแล้ว', 'success');
+            showToast('อัปเดตไซต์เรียบร้อยแล้ว', 'success');
             await refreshAll();
           } catch (err) {
             showToast(err.message, 'error');
@@ -5172,7 +5172,7 @@
     openModal(
       `
       <div class="p-5 sm:p-6 space-y-4">
-        <h3 class="text-base font-bold text-slate-900">แก้ไขเส้นทาง / ที่หมาย</h3>
+        <h3 class="text-base font-bold text-slate-900">แก้ไขแคมป์ / ที่หมาย</h3>
         <form id="modal-edit-form" class="space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
@@ -5186,8 +5186,8 @@
                 class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-xs font-semibold text-slate-700 mb-1">โครงการที่ผูกกับเส้นทางนี้ (ไม่บังคับ)</label>
-              <input type="text" id="m-route-site" list="dl-bo-sites" autocomplete="off" value="${escapeHtml(r.default_site || '')}" placeholder="เว้นว่าง หรือเลือกโครงการ..."
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ไซต์ที่ผูกกับแคมป์นี้ (ไม่บังคับ)</label>
+              <input type="text" id="m-route-site" list="dl-bo-sites" autocomplete="off" value="${escapeHtml(r.default_site || '')}" placeholder="เว้นว่าง หรือเลือกไซต์..."
                 class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div>
@@ -5252,7 +5252,7 @@
               })
             });
             closeModal();
-            showToast('อัปเดตเส้นทางเรียบร้อยแล้ว', 'success');
+            showToast('อัปเดตแคมป์เรียบร้อยแล้ว', 'success');
             await loadMasterData();
           } catch (err) {
             showToast(err.message, 'error');
@@ -5323,14 +5323,14 @@
         const s = state.sites.find((x) => x.id === id);
         if (!s) return;
         const ok = await confirmModal({
-          title: 'ยืนยันการลบไซต์งาน / โครงการ',
-          message: `ต้องการลบโครงการ "${s.site_name}" ออกจากรายการข้อมูลหลักใช่หรือไม่?`,
-          confirmText: 'ลบโครงการ',
+          title: 'ยืนยันการลบไซต์',
+          message: `ต้องการลบไซต์ "${s.site_name}" ออกจากรายการข้อมูลหลักใช่หรือไม่?`,
+          confirmText: 'ลบไซต์',
           danger: true
         });
         if (!ok) return;
         await apiFetch(`/api/master/sites/${id}`, { method: 'DELETE' });
-        showToast(`ลบโครงการ "${s.site_name}" แล้ว`, 'success');
+        showToast(`ลบไซต์ "${s.site_name}" แล้ว`, 'success');
         await loadMasterData();
       } else if (action === 'toggle-route') {
         const r = state.routes.find((x) => x.id === id);
@@ -5345,14 +5345,14 @@
         if (!r) return;
         const label = r.destination ? `${r.origin} → ${r.destination}` : r.origin;
         const ok = await confirmModal({
-          title: 'ยืนยันการลบเส้นทาง',
-          message: `ต้องการลบเส้นทาง "${label}" ออกจากรายการข้อมูลหลักใช่หรือไม่?`,
-          confirmText: 'ลบเส้นทาง',
+          title: 'ยืนยันการลบแคมป์',
+          message: `ต้องการลบแคมป์ "${label}" ออกจากรายการข้อมูลหลักใช่หรือไม่?`,
+          confirmText: 'ลบแคมป์',
           danger: true
         });
         if (!ok) return;
         await apiFetch(`/api/master/routes/${id}`, { method: 'DELETE' });
-        showToast(`ลบเส้นทาง "${label}" แล้ว`, 'success');
+        showToast(`ลบแคมป์ "${label}" แล้ว`, 'success');
         await loadMasterData();
       }
     } catch (err) {
