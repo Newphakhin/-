@@ -17,6 +17,8 @@
     quota: null,
     activeView: 'front', // 'front' | 'back'
     activeBoTab: 'vehicles', // 'vehicles' | 'workers' | 'sites' | 'routes'
+    activePage: 'dashboard',
+    returnPageAfterEdit: '',
 
     // Master data (starts empty — No Seed Data)
     vehicles: [],
@@ -395,74 +397,128 @@
       if (!el) return;
       if (isAdmin) {
         el.classList.remove('hidden');
-        el.classList.add(displayCls);
+        if (displayCls) el.classList.add(displayCls);
       } else {
         el.classList.add('hidden');
-        el.classList.remove(displayCls);
+        if (displayCls) el.classList.remove(displayCls);
       }
     };
-    toggleAdminEl('nav-tab-back', 'flex');
-    toggleAdminEl('mobile-nav-back', 'flex');
+    toggleAdminEl('sidebar-admin-group', 'block');
     toggleAdminEl('btn-clear-all-logs', 'flex');
     toggleAdminEl('btn-goto-backoffice-hint', 'flex');
 
-    switchView('front');
+    const initialHash = String(window.location.hash || '').replace(/^#/, '').trim();
+    const startPage = isValidPage(initialHash) && (isAdmin || !initialHash.startsWith('bo-'))
+      ? initialHash
+      : 'dashboard';
+    navigateTo(startPage, { pushHash: false });
   }
 
   function handleForceLogout(msg) {
     state.token = '';
     state.user = null;
     localStorage.removeItem(TOKEN_KEY);
+    toggleMobileMenu(false);
     showLoginScreen();
     if (msg) showToast(msg, 'warning');
   }
 
-  function switchView(view) {
-    if (view === 'back' && (!state.user || state.user.role !== 'admin')) {
+  const PAGE_TITLES = {
+    dashboard: 'ภาพรวมระบบ • บริษัท จักรพงษ์ ขนส่ง (2003) จำกัด',
+    entry: 'บันทึกเที่ยววิ่ง • เพิ่ม / แก้ไขข้อมูลการเดินทาง',
+    logs: 'รายการเที่ยววิ่ง • ตารางประวัติและตัวกรอง',
+    excel: 'ไฟล์ Excel แยกโครงการ • สำเนา & ใบเบิก',
+    gsheet: 'Google Sheets ออนไลน์ • ไหลข้อมูลแยกโครงการ',
+    'bo-vehicles': 'ตั้งค่าข้อมูลหลัก • 1. ทะเบียนรถ',
+    'bo-workers': 'ตั้งค่าข้อมูลหลัก • 2. รายชื่อคนขับ',
+    'bo-sites': 'ตั้งค่าข้อมูลหลัก • 3. โครงการ & ผูกหลายเส้นทาง',
+    'bo-routes': 'ตั้งค่าข้อมูลหลัก • 4. เส้นทาง & แผ่นงาน Excel',
+    'bo-quota': 'ตั้งค่าระบบ • พื้นที่เก็บข้อมูล (Storage Quota)'
+  };
+
+  function isValidPage(page) {
+    return Object.prototype.hasOwnProperty.call(PAGE_TITLES, page);
+  }
+
+  function toggleMobileMenu(open) {
+    const sidebar = $('app-sidebar');
+    const backdrop = $('sidebar-backdrop');
+    if (!sidebar) return;
+    const shouldOpen = Boolean(open);
+    sidebar.classList.toggle('-translate-x-full', !shouldOpen);
+    sidebar.classList.toggle('translate-x-0', shouldOpen);
+    if (backdrop) backdrop.classList.toggle('hidden', !shouldOpen);
+  }
+
+  function navigateTo(page, { pushHash = true } = {}) {
+    const target = isValidPage(page) ? page : 'dashboard';
+    const isAdminPage = target.startsWith('bo-');
+    if (isAdminPage && (!state.user || state.user.role !== 'admin')) {
       showToast('เฉพาะแอดมินเท่านั้นที่เข้าเมนูตั้งค่าได้ — กรุณาแจ้งแอดมิน', 'warning');
+      if (state.activePage.startsWith('bo-')) navigateTo('dashboard', { pushHash });
       return;
     }
-    state.activeView = view;
-    const isFront = view === 'front';
 
-    $('view-front-office').classList.toggle('hidden', !isFront);
-    $('view-back-office').classList.toggle('hidden', isFront);
-
-    // Desktop nav button styles
-    const activeDesk = 'bg-zinc-900 text-white shadow-sm';
-    const inactiveDesk = 'text-zinc-600 hover:text-zinc-900';
-    $('nav-tab-front').className = `min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer ${isFront ? activeDesk : inactiveDesk}`;
-    if (state.user && state.user.role === 'admin') {
-      $('nav-tab-back').className = `min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer ${!isFront ? activeDesk : inactiveDesk}`;
+    state.activePage = target;
+    state.activeView = isAdminPage ? 'back' : 'front';
+    if (isAdminPage && target !== 'bo-quota') {
+      state.activeBoTab = target.replace(/^bo-/, '');
     }
 
-    // Mobile nav button styles
-    $('mobile-nav-front').className = `flex-1 min-h-[44px] rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer ${isFront ? 'bg-zinc-900 text-white' : 'bg-slate-100 text-slate-700'}`;
-    if (state.user && state.user.role === 'admin') {
-      $('mobile-nav-back').className = `flex-1 min-h-[44px] rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer ${!isFront ? 'bg-zinc-900 text-white' : 'bg-slate-100 text-slate-700'}`;
+    document.querySelectorAll('[data-page-section]').forEach((sec) => {
+      sec.classList.toggle('hidden', sec.getAttribute('data-page-section') !== target);
+    });
+
+    // Update header subtitle
+    const hdr = $('page-header-title');
+    if (hdr) hdr.textContent = PAGE_TITLES[target] || PAGE_TITLES.dashboard;
+
+    // Update sidebar active styles
+    document.querySelectorAll('.sidebar-item[data-page]').forEach((btn) => {
+      const active = btn.getAttribute('data-page') === target;
+      btn.className = `sidebar-item w-full min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition cursor-pointer ${
+        active
+          ? 'bg-zinc-900 text-white shadow-sm'
+          : 'text-slate-700 hover:bg-slate-100 hover:text-zinc-900'
+      }`;
+      const icon = btn.querySelector('i');
+      if (icon) icon.classList.toggle('text-amber-400', active);
+      const badge = btn.querySelector('span[id]');
+      if (badge) {
+        badge.className = `px-2 py-0.5 rounded-full text-[11px] font-bold ${
+          active ? 'bg-white/15 text-amber-300' : 'bg-slate-100 text-slate-700'
+        }`;
+      }
+    });
+
+    // Update mobile bottom nav active styles
+    document.querySelectorAll('.mobile-nav-item[data-page]').forEach((btn) => {
+      const active = btn.getAttribute('data-page') === target;
+      btn.className = `mobile-nav-item min-h-[44px] rounded-xl text-[11px] font-semibold flex flex-col items-center justify-center gap-0.5 cursor-pointer transition ${
+        active ? 'bg-zinc-900 text-amber-400 shadow-sm' : 'bg-slate-100 text-slate-700'
+      }`;
+    });
+
+    if (pushHash && window.location.hash !== `#${target}`) {
+      try {
+        window.history.replaceState(null, '', `#${target}`);
+      } catch {
+        window.location.hash = `#${target}`;
+      }
     }
+
+    toggleMobileMenu(false);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function switchView(view) {
+    if (view === 'back') navigateTo(`bo-${state.activeBoTab || 'vehicles'}`);
+    else navigateTo('entry');
   }
 
   function switchBoTab(tab) {
-    state.activeBoTab = tab;
-    const tabs = ['vehicles', 'workers', 'sites', 'routes'];
-    for (const t of tabs) {
-      const btn = $(`bo-tab-${t}`);
-      const panel = $(`bo-panel-${t}`);
-      const countBadge = $(`count-${t}`);
-      const active = t === tab;
-      if (panel) panel.classList.toggle('hidden', !active);
-      if (btn) {
-        btn.className = `min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer ${
-          active ? 'bg-zinc-900 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-        }`;
-      }
-      if (countBadge) {
-        countBadge.className = `px-2 py-0.5 rounded-full text-[11px] ${
-          active ? 'bg-white/15 text-amber-300' : 'bg-slate-200 text-slate-700'
-        }`;
-      }
-    }
+    const valid = ['vehicles', 'workers', 'sites', 'routes', 'quota'].includes(tab) ? tab : 'vehicles';
+    navigateTo(`bo-${valid}`);
   }
 
   // ==========================================================================
@@ -1681,6 +1737,7 @@
   }
 
   function startEditLog(log) {
+    state.returnPageAfterEdit = state.activePage === 'logs' ? 'logs' : '';
     state.editingLogId = log.id;
     state.isSwapped = false;
 
@@ -1722,7 +1779,7 @@
     updateAutoReturnUI();
     updateRouteMetaPreview();
 
-    $('form-card-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    navigateTo('entry');
   }
 
   async function handleLogFormSubmit(e) {
@@ -1789,7 +1846,10 @@
           body: JSON.stringify(payload)
         });
         showToast('อัปเดตรายการเดินทางเรียบร้อยแล้ว', 'success');
+        const backPage = state.returnPageAfterEdit;
+        state.returnPageAfterEdit = '';
         resetForm({ keepDateAndSite: true });
+        if (backPage) navigateTo(backPage);
       } else {
         const autoReturn = Boolean($('form-auto-return') && $('form-auto-return').checked);
 
@@ -1945,7 +2005,10 @@
     }
     if (f.trip_type === 'normal') parts.push('รับ-ส่งปกติ');
     if (f.trip_type === 'charter') parts.push('งานเหมา/ขนย้าย');
-    $('filter-period-label').textContent = parts.length ? parts.join(' • ') : 'แสดงทุกงวดวันที่';
+    const text = parts.length ? parts.join(' • ') : 'แสดงทุกงวดวันที่';
+    if ($('filter-period-label')) $('filter-period-label').textContent = text;
+    if ($('excel-period-label')) $('excel-period-label').textContent = text;
+    if ($('gsheet-period-label')) $('gsheet-period-label').textContent = text;
   }
 
   function renderLogs() {
@@ -1956,6 +2019,7 @@
     $('stat-filtered-amount').textContent = formatMoney(totalAmount);
     $('stat-today-logs').textContent = formatInt(state.todayLogsCount);
     $('logs-count-badge').textContent = `${formatInt(logs.length)} รายการ`;
+    if ($('menu-badge-logs')) $('menu-badge-logs').textContent = formatInt(logs.length);
 
     const tbody = $('logs-table-body');
     const mobile = $('logs-mobile-cards');
@@ -2301,6 +2365,7 @@
     const billingBoundCount = Object.keys(billingHandlesMap).length;
     if (zoneCountBadge) zoneCountBadge.textContent = `ผูกแล้ว ${formatInt(zoneBoundCount)} โครงการ`;
     if (billingCountBadge) billingCountBadge.textContent = `ผูกแล้ว ${formatInt(billingBoundCount)} โครงการ`;
+    if ($('menu-badge-excel')) $('menu-badge-excel').textContent = formatInt(zoneBoundCount + billingBoundCount);
     if (syncAllZoneBtn) {
       syncAllZoneBtn.innerHTML = `<i class="fa-solid fa-file-arrow-down"></i><span>เขียนสำเนาทุกโครงการที่ผูก (${formatInt(zoneBoundCount)})</span>`;
     }
@@ -3293,6 +3358,7 @@
     const billingBoundCount = Object.keys(billingBySite).filter((k) => billingBySite[k] && billingBySite[k].url).length;
     if (zoneCountBadge) zoneCountBadge.textContent = `ผูกแล้ว ${formatInt(zoneBoundCount)} โครงการ`;
     if (billingCountBadge) billingCountBadge.textContent = `ผูกแล้ว ${formatInt(billingBoundCount)} โครงการ`;
+    if ($('menu-badge-gsheet')) $('menu-badge-gsheet').textContent = formatInt(zoneBoundCount + billingBoundCount);
     if (syncAllZoneBtn) {
       syncAllZoneBtn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i><span>ไหลสำเนาทุกโครงการที่ผูก (${formatInt(zoneBoundCount)})</span>`;
     }
@@ -5383,45 +5449,64 @@
       handleForceLogout('ออกจากระบบเรียบร้อยแล้ว');
     });
 
-    // Navigation
-    $('nav-tab-front').addEventListener('click', () => switchView('front'));
-    $('nav-tab-back').addEventListener('click', () => switchView('back'));
-    $('mobile-nav-front').addEventListener('click', () => switchView('front'));
-    $('mobile-nav-back').addEventListener('click', () => switchView('back'));
-    $('btn-goto-backoffice-hint').addEventListener('click', () => switchView('back'));
+    // Navigation & Sidebar Menu
+    $('btn-mobile-menu').addEventListener('click', () => toggleMobileMenu(true));
+    $('btn-mobile-bottom-menu').addEventListener('click', () => toggleMobileMenu(true));
+    $('btn-close-mobile-menu').addEventListener('click', () => toggleMobileMenu(false));
+    $('sidebar-backdrop').addEventListener('click', () => toggleMobileMenu(false));
 
-    // แถบ 3 ขั้นตอน + ปุ่ม "ถัดไป" ในหน้าตั้งค่า
-    $('step-1').addEventListener('click', () => {
-      if (state.user && state.user.role === 'admin') {
-        switchView('back');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        showToast('การตั้งค่ารายชื่อ รถ และเส้นทาง ทำได้เฉพาะแอดมิน — กรุณาแจ้งแอดมิน', 'warning');
+    document.addEventListener('click', (e) => {
+      const pageBtn = e.target.closest('[data-page]');
+      if (pageBtn) {
+        navigateTo(pageBtn.getAttribute('data-page'));
+        return;
+      }
+      const periodBtn = e.target.closest('[data-quick-period]');
+      if (periodBtn) {
+        applyQuickPeriod(periodBtn.getAttribute('data-quick-period'));
       }
     });
-    $('step-2').addEventListener('click', () => {
-      scrollToEl('form-card-container');
-      setTimeout(() => $('form-date') && $('form-date').focus({ preventScroll: true }), 400);
-    });
-    $('step-3').addEventListener('click', () => scrollToEl('logs-section'));
-    document.querySelectorAll('[data-goto-bo]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        switchBoTab(btn.getAttribute('data-goto-bo'));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    document.querySelectorAll('[data-sync-month]').forEach((inp) => {
+      inp.addEventListener('change', () => {
+        if ($('filter-month')) $('filter-month').value = inp.value;
+        document.querySelectorAll('[data-sync-month]').forEach((other) => {
+          if (other !== inp) other.value = inp.value;
+        });
       });
     });
-    document.querySelectorAll('[data-goto-view]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        switchView(btn.getAttribute('data-goto-view'));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    if ($('filter-month')) {
+      $('filter-month').addEventListener('change', () => {
+        const v = $('filter-month').value;
+        document.querySelectorAll('[data-sync-month]').forEach((inp) => {
+          inp.value = v;
+        });
       });
+    }
+
+    window.addEventListener('hashchange', () => {
+      if (!state.token) return;
+      const p = String(window.location.hash || '').replace(/^#/, '').trim();
+      if (isValidPage(p) && p !== state.activePage) {
+        navigateTo(p, { pushHash: false });
+      }
     });
 
-    // Back-Office Sub-Tabs
-    $('bo-tab-vehicles').addEventListener('click', () => switchBoTab('vehicles'));
-    $('bo-tab-workers').addEventListener('click', () => switchBoTab('workers'));
-    $('bo-tab-sites').addEventListener('click', () => switchBoTab('sites'));
-    $('bo-tab-routes').addEventListener('click', () => switchBoTab('routes'));
+    $('btn-goto-backoffice-hint').addEventListener('click', () => navigateTo('bo-vehicles'));
+
+    // แถบ 3 ขั้นตอน + ปุ่ม "ถัดไป" ในหน้าตั้งค่า
+    $('step-1').addEventListener('click', () => navigateTo('bo-vehicles'));
+    $('step-2').addEventListener('click', () => {
+      navigateTo('entry');
+      setTimeout(() => $('form-date') && $('form-date').focus({ preventScroll: true }), 150);
+    });
+    $('step-3').addEventListener('click', () => navigateTo('excel'));
+    document.querySelectorAll('[data-goto-bo]').forEach((btn) => {
+      btn.addEventListener('click', () => switchBoTab(btn.getAttribute('data-goto-bo')));
+    });
+    document.querySelectorAll('[data-goto-view]').forEach((btn) => {
+      btn.addEventListener('click', () => switchView(btn.getAttribute('data-goto-view')));
+    });
 
     // Front-Office Form
     $('trip-type-normal').addEventListener('click', () => setTripType('normal'));
@@ -5525,9 +5610,15 @@
     attachAutoColonTimeInput($('input-route-arr-time'));
 
     $('travel-log-form').addEventListener('submit', handleLogFormSubmit);
+    const cancelEditAndReturn = () => {
+      const backPage = state.returnPageAfterEdit;
+      state.returnPageAfterEdit = '';
+      resetForm({ keepDateAndSite: true });
+      if (backPage) navigateTo(backPage);
+    };
     $('btn-clear-form').addEventListener('click', () => resetForm({ keepDateAndSite: false }));
-    $('btn-cancel-edit').addEventListener('click', () => resetForm({ keepDateAndSite: true }));
-    $('btn-cancel-edit-top').addEventListener('click', () => resetForm({ keepDateAndSite: true }));
+    $('btn-cancel-edit').addEventListener('click', cancelEditAndReturn);
+    $('btn-cancel-edit-top').addEventListener('click', cancelEditAndReturn);
     $('btn-copy-previous-day').addEventListener('click', openCopyPreviousDayModal);
 
     // Filter & Quick Periods
@@ -5745,7 +5836,11 @@
   async function init() {
     bindEvents();
     $('form-date').value = todayIso();
-    $('filter-month').value = currentMonthIso();
+    const curMonth = currentMonthIso();
+    $('filter-month').value = curMonth;
+    document.querySelectorAll('[data-sync-month]').forEach((inp) => {
+      inp.value = curMonth;
+    });
     updateFormDatePreview();
     updateDurationPreview();
     updateAutoReturnUI();

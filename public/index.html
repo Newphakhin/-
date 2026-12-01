@@ -231,198 +231,368 @@
       </div>
     </div>
 
-    <!-- Top Navigation Bar -->
+    <!-- Top Header Bar -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-center justify-between py-2.5 gap-3">
+      <div class="px-4 sm:px-6">
+        <div class="flex items-center justify-between py-2.5 gap-3">
 
-          <!-- App Brand -->
-          <div class="flex items-center gap-3">
-            <img
-              src="/logo.jpg"
-              alt="CKP Transport Logo"
-              class="w-11 h-11 rounded-xl object-contain bg-white border border-zinc-200 shadow-sm p-0.5 shrink-0"
-            />
-            <div>
-              <h1 class="text-sm sm:text-base lg:text-lg font-bold text-zinc-900 leading-tight">
-                ระบบจัดการบันทึกข้อมูลการเดินทางพนักงาน
-              </h1>
-              <p class="text-[11px] sm:text-xs font-semibold text-amber-600">
-                บริษัท จักรพงษ์ ขนส่ง (2003) จำกัด <span class="text-slate-400 font-normal hidden md:inline">• CKP TRANSPORT</span>
-              </p>
-            </div>
+          <!-- Left: Mobile Menu Button + App Brand + Active Page Indicator -->
+          <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <button
+              type="button"
+              id="btn-mobile-menu"
+              title="เปิดเมนูทั้งหมด"
+              class="lg:hidden w-10 h-10 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-amber-400 flex items-center justify-center shrink-0 cursor-pointer shadow-sm"
+            >
+              <i class="fa-solid fa-bars text-base"></i>
+            </button>
+
+            <button type="button" data-page="dashboard" class="flex items-center gap-2.5 text-left min-w-0 cursor-pointer group">
+              <img
+                src="/logo.jpg"
+                alt="CKP Transport Logo"
+                class="w-10 h-10 rounded-xl object-contain bg-white border border-zinc-200 shadow-sm p-0.5 shrink-0"
+              />
+              <div class="min-w-0">
+                <h1 class="text-sm sm:text-base font-bold text-zinc-900 leading-tight truncate group-hover:text-amber-700 transition">
+                  CKP TRANSPORT
+                </h1>
+                <p id="page-header-title" class="text-[11px] sm:text-xs font-semibold text-amber-600 truncate">
+                  ภาพรวมระบบ • บริษัท จักรพงษ์ ขนส่ง (2003) จำกัด
+                </p>
+              </div>
+            </button>
           </div>
 
-          <!-- Desktop Navigation Tabs & User Profile -->
-          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-            <nav class="hidden md:flex items-center bg-zinc-100 p-1 rounded-xl border border-zinc-200/80">
-              <button
-                type="button"
-                id="nav-tab-front"
-                class="min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-zinc-900 text-white shadow-sm cursor-pointer"
-              >
-                <i class="fa-solid fa-clipboard-list text-amber-400"></i>
-                <span>บันทึกเที่ยววิ่ง</span>
-              </button>
-
-              <button
-                type="button"
-                id="nav-tab-back"
-                class="hidden min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition items-center gap-1.5 text-zinc-600 hover:text-zinc-900 cursor-pointer"
-              >
-                <i class="fa-solid fa-sliders text-amber-500"></i>
-                <span>ตั้งค่ารายชื่อ รถ และเส้นทาง</span>
-              </button>
-            </nav>
-
-            <!-- User Profile & Role Badge -->
-            <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200">
-              <div class="text-right">
-                <div class="flex items-center justify-end gap-1.5">
-                  <span id="nav-user-fullname" class="text-xs sm:text-sm font-semibold text-slate-800"></span>
-                </div>
-                <div class="flex items-center justify-end gap-1 mt-0.5">
-                  <span id="nav-user-role-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold"></span>
-                </div>
+          <!-- Right: User Profile & Logout -->
+          <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div class="text-right">
+              <div class="flex items-center justify-end gap-1.5">
+                <span id="nav-user-fullname" class="text-xs sm:text-sm font-semibold text-slate-800"></span>
               </div>
-
-              <button
-                type="button"
-                id="btn-logout"
-                title="ออกจากระบบ"
-                class="min-h-[42px] px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
-              >
-                <i class="fa-solid fa-right-from-bracket"></i>
-                <span class="hidden sm:inline">ออกจากระบบ</span>
-              </button>
+              <div class="flex items-center justify-end gap-1 mt-0.5">
+                <span id="nav-user-role-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold"></span>
+              </div>
             </div>
+
+            <button
+              type="button"
+              id="btn-logout"
+              title="ออกจากระบบ"
+              class="min-h-[40px] px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span class="hidden sm:inline">ออกจากระบบ</span>
+            </button>
           </div>
 
         </div>
       </div>
     </header>
 
-    <!-- Main Content Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-[1px] lg:hidden"></div>
 
-      <!-- Storage Quota Warning Banner (>= 80% Amber / 100% Red) -->
-      <div id="storage-warning-banner" class="hidden rounded-2xl p-4 border shadow-sm transition-all"></div>
+    <!-- App Body Shell: Left Sidebar Menu + Main Page Workspace -->
+    <div class="flex-1 flex min-h-0">
 
-      <!-- =================================================================== -->
-      <!-- VIEW A: FRONT-OFFICE (Single Entry Form + Filters + ExcelJS Export) -->
-      <!-- =================================================================== -->
-      <div id="view-front-office" class="space-y-5">
-
-        <!-- STEP GUIDE: 3 ขั้นตอนการใช้งาน -->
-        <div id="step-guide" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <button type="button" id="step-1" class="text-left bg-white rounded-2xl p-4 border-2 border-slate-200 hover:border-amber-400 shadow-sm flex items-start gap-3 transition cursor-pointer">
-            <span id="step-1-num" class="w-9 h-9 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-base font-bold shrink-0">1</span>
-            <span class="min-w-0">
-              <span class="block text-sm font-bold text-slate-900">ตั้งค่ารายชื่อ รถ และเส้นทาง</span>
-              <span class="block text-[11px] text-slate-500">ทำครั้งแรกครั้งเดียว (แอดมิน)</span>
-              <span id="step-1-status" class="block text-xs font-semibold mt-1 text-amber-700">กำลังตรวจสอบ...</span>
-            </span>
-          </button>
-          <button type="button" id="step-2" class="text-left bg-white rounded-2xl p-4 border-2 border-slate-200 hover:border-indigo-400 shadow-sm flex items-start gap-3 transition cursor-pointer">
-            <span class="w-9 h-9 rounded-full bg-indigo-100 text-indigo-800 flex items-center justify-center text-base font-bold shrink-0">2</span>
-            <span class="min-w-0">
-              <span class="block text-sm font-bold text-slate-900">บันทึกเที่ยววิ่ง</span>
-              <span class="block text-[11px] text-slate-500">ทำทุกวัน — กรอกทีละเที่ยว</span>
-              <span id="step-2-status" class="block text-xs font-semibold mt-1 text-indigo-700">วันนี้ยังไม่ได้บันทึก</span>
-            </span>
-          </button>
-          <button type="button" id="step-3" class="text-left bg-white rounded-2xl p-4 border-2 border-slate-200 hover:border-emerald-400 shadow-sm flex items-start gap-3 transition cursor-pointer">
-            <span class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-base font-bold shrink-0">3</span>
-            <span class="min-w-0">
-              <span class="block text-sm font-bold text-slate-900">ออกเอกสาร Excel</span>
-              <span class="block text-[11px] text-slate-500">ทำตอนสิ้นงวด (1-15 / 16-สิ้นเดือน)</span>
-              <span class="block text-xs font-semibold mt-1 text-emerald-700">เลือกงวด → กดดาวน์โหลด</span>
-            </span>
+      <!-- Left Sidebar Menu (Desktop Sticky / Mobile Slide-over Drawer) -->
+      <aside
+        id="app-sidebar"
+        class="fixed lg:sticky top-0 lg:top-[62px] left-0 z-50 lg:z-30 w-64 shrink-0 h-screen lg:h-[calc(100vh-62px)] bg-white border-r border-slate-200 shadow-xl lg:shadow-none flex flex-col transition-transform duration-200 -translate-x-full lg:translate-x-0"
+      >
+        <!-- Mobile Drawer Header -->
+        <div class="lg:hidden px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-zinc-900 text-white">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-compass text-amber-400"></i>
+            <span class="text-sm font-bold">เมนูระบบ CKP</span>
+          </div>
+          <button type="button" id="btn-close-mobile-menu" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
 
-        <!-- KPI Summary Bar -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg shrink-0">
-              <i class="fa-solid fa-list-check"></i>
-            </div>
-            <div>
-              <p class="text-xs text-slate-500">เที่ยววิ่งที่บันทึกไว้ทั้งหมด</p>
-              <p class="text-xl font-bold text-slate-900">
-                <span id="stat-total-logs">0</span>
-                <span class="text-xs font-normal text-slate-500">/ <span id="stat-max-quota">10,000</span></span>
-              </p>
-            </div>
+        <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3 space-y-4">
+          <!-- กลุ่ม 1: ปฏิบัติงานประจำวัน -->
+          <div class="space-y-1">
+            <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">ปฏิบัติงานประจำวัน</p>
+            <button type="button" data-page="dashboard"
+              class="sidebar-item w-full min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition cursor-pointer">
+              <span class="flex items-center gap-2.5 truncate">
+                <i class="fa-solid fa-house w-4 text-center"></i>
+                <span class="truncate">ภาพรวม</span>
+              </span>
+            </button>
+            <button type="button" data-page="entry"
+              class="sidebar-item w-full min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition cursor-pointer">
+              <span class="flex items-center gap-2.5 truncate">
+                <i class="fa-solid fa-pen-to-square w-4 text-center"></i>
+                <span class="truncate">บันทึกเที่ยววิ่ง</span>
+              </span>
+            </button>
+            <button type="button" data-page="logs"
+              class="sidebar-item w-full min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition cursor-pointer">
+              <span class="flex items-center gap-2.5 truncate">
+                <i class="fa-solid fa-table-list w-4 text-center"></i>
+                <span class="truncate">รายการเที่ยววิ่ง</span>
+              </span>
+              <span id="menu-badge-logs" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">0</span>
+            </button>
           </div>
 
-          <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shrink-0">
-              <i class="fa-solid fa-filter-circle-dollar"></i>
-            </div>
-            <div>
-              <p class="text-xs text-slate-500">ที่แสดงในตารางด้านล่าง</p>
-              <p class="text-xl font-bold text-slate-900">
-                <span id="stat-filtered-logs">0</span> <span class="text-xs font-normal text-slate-500">เที่ยว</span>
-              </p>
-              <p class="text-[11px] font-semibold text-emerald-700">
-                รวม <span id="stat-filtered-amount">0.00</span> บาท
-              </p>
-            </div>
+          <!-- กลุ่ม 2: เอกสาร & ซิงค์ข้อมูล -->
+          <div class="space-y-1">
+            <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">ส่งออก &amp; ซิงค์เอกสาร</p>
+            <button type="button" data-page="excel"
+              class="sidebar-item w-full min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition cursor-pointer">
+              <span class="flex items-center gap-2.5 truncate">
+                <i class="fa-solid fa-file-excel w-4 text-center"></i>
+                <span class="truncate">ไฟล์ Excel แยกโครงการ</span>
+              </span>
+              <span id="menu-badge-excel" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">0</span>
+            </button>
+            <button type="button" data-page="gsheet"
+              class="sidebar-item w-full min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition cursor-pointer">
+              <span class="flex items-center gap-2.5 truncate">
+                <i class="fa-brands fa-google w-4 text-center"></i>
+                <span class="truncate">Google Sheets ออนไลน์</span>
+              </span>
+              <span id="menu-badge-gsheet" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">0</span>
+            </button>
           </div>
 
-          <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg shrink-0">
-              <i class="fa-solid fa-calendar-day"></i>
-            </div>
-            <div>
-              <p class="text-xs text-slate-500">เที่ยววิ่งวันนี้</p>
-              <p class="text-xl font-bold text-slate-900">
-                <span id="stat-today-logs">0</span> <span class="text-xs font-normal text-slate-500">เที่ยว</span>
-              </p>
-            </div>
+          <!-- กลุ่ม 3: ตั้งค่าระบบหลังบ้าน (เฉพาะแอดมิน) -->
+          <div id="sidebar-admin-group" class="hidden space-y-1 pt-2 border-t border-slate-100">
+            <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-amber-600">ตั้งค่าข้อมูลหลัก (แอดมิน)</p>
+            <button type="button" data-page="bo-vehicles"
+              class="sidebar-item w-full min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition cursor-pointer">
+              <span class="flex items-center gap-2.5 truncate">
+                <i class="fa-solid fa-truck-front w-4 text-center"></i>
+                <span class="truncate">1. ทะเบียนรถ</span>
+              </span>
+              <span id="count-vehicles" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">0</span>
+            </button>
+            <button type="button" data-page="bo-workers"
+              class="sidebar-item w-full min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition cursor-pointer">
+              <span class="flex items-center gap-2.5 truncate">
+                <i class="fa-solid fa-id-card w-4 text-center"></i>
+                <span class="truncate">2. รายชื่อคนขับ</span>
+              </span>
+              <span id="count-workers" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">0</span>
+            </button>
+            <button type="button" data-page="bo-sites"
+              class="sidebar-item w-full min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition cursor-pointer">
+              <span class="flex items-center gap-2.5 truncate">
+                <i class="fa-solid fa-building w-4 text-center"></i>
+                <span class="truncate">3. โครงการ</span>
+              </span>
+              <span id="count-sites" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">0</span>
+            </button>
+            <button type="button" data-page="bo-routes"
+              class="sidebar-item w-full min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition cursor-pointer">
+              <span class="flex items-center gap-2.5 truncate">
+                <i class="fa-solid fa-route w-4 text-center"></i>
+                <span class="truncate">4. เส้นทาง</span>
+              </span>
+              <span id="count-routes" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">0</span>
+            </button>
+            <button type="button" data-page="bo-quota"
+              class="sidebar-item w-full min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition cursor-pointer">
+              <span class="flex items-center gap-2.5 truncate">
+                <i class="fa-solid fa-hard-drive w-4 text-center"></i>
+                <span class="truncate">พื้นที่เก็บข้อมูล</span>
+              </span>
+            </button>
           </div>
+        </nav>
 
-          <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg shrink-0">
-              <i class="fa-solid fa-truck-moving"></i>
-            </div>
-            <div class="min-w-0">
-              <p class="text-xs text-slate-500">รายชื่อที่ตั้งค่าไว้</p>
-              <p id="stat-master-summary" class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5 leading-snug">
-                คนขับ 0 • รถ 0 • โครงการ 0 • เส้นทาง 0
-              </p>
-            </div>
-          </div>
+        <div class="p-3 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between">
+          <span><i class="fa-solid fa-shield-halved text-amber-500 mr-1"></i>CKP Transport</span>
+          <span class="font-mono">v3</span>
         </div>
+      </aside>
 
-        <!-- Onboarding Hint when Master Tables are Empty -->
-        <div id="empty-master-hint" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-start gap-3">
-            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
-              <i class="fa-solid fa-circle-info"></i>
+      <!-- Main Page Workspace -->
+      <main class="flex-1 min-w-0 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-24 lg:pb-8 space-y-5">
+
+        <!-- Storage Quota Warning Banner (>= 80% Amber / 100% Red) -->
+        <div id="storage-warning-banner" class="hidden rounded-2xl p-4 border shadow-sm transition-all"></div>
+
+        <!-- Shared Datalists for Back-Office Bindings -->
+        <datalist id="dl-bo-sites"></datalist>
+        <datalist id="dl-bo-origins"></datalist>
+        <datalist id="dl-bo-destinations"></datalist>
+
+        <!-- =================================================================== -->
+        <!-- PAGE 1: ภาพรวมระบบ (Dashboard)                                      -->
+        <!-- =================================================================== -->
+        <section id="page-dashboard" data-page-section="dashboard" class="space-y-5">
+
+          <!-- KPI Summary Bar -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-list-check"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500">เที่ยววิ่งที่บันทึกไว้ทั้งหมด</p>
+                <p class="text-xl font-bold text-slate-900">
+                  <span id="stat-total-logs">0</span>
+                  <span class="text-xs font-normal text-slate-500">/ <span id="stat-max-quota">10,000</span></span>
+                </p>
+              </div>
             </div>
-            <div class="text-xs sm:text-sm text-amber-950">
-              <p class="font-bold">ยังตั้งค่าไม่ครบ — ต้องทำขั้นที่ 1 ก่อนจึงจะบันทึกเที่ยววิ่งได้</p>
-              <p id="empty-master-hint-text" class="text-amber-800 text-xs mt-0.5">
-                กรุณาเพิ่ม ทะเบียนรถ, รายชื่อคนขับ, โครงการ และเส้นทาง ก่อนเริ่มบันทึกเที่ยววิ่ง
-              </p>
+
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-filter-circle-dollar"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500">ยอดตามตัวกรองปัจจุบัน</p>
+                <p class="text-xl font-bold text-slate-900">
+                  <span id="stat-filtered-logs">0</span> <span class="text-xs font-normal text-slate-500">เที่ยว</span>
+                </p>
+                <p class="text-[11px] font-semibold text-emerald-700">
+                  รวม <span id="stat-filtered-amount">0.00</span> บาท
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-calendar-day"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500">เที่ยววิ่งวันนี้</p>
+                <p class="text-xl font-bold text-slate-900">
+                  <span id="stat-today-logs">0</span> <span class="text-xs font-normal text-slate-500">เที่ยว</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-truck-moving"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs text-slate-500">รายชื่อที่ตั้งค่าไว้</p>
+                <p id="stat-master-summary" class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5 leading-snug">
+                  คนขับ 0 • รถ 0 • โครงการ 0 • เส้นทาง 0
+                </p>
+              </div>
             </div>
           </div>
-          <button
-            type="button"
-            id="btn-goto-backoffice-hint"
-            class="hidden min-h-[40px] px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold items-center gap-1.5 transition cursor-pointer shrink-0"
-          >
-            <i class="fa-solid fa-sliders text-amber-400"></i>
-            <span>เริ่มตั้งค่า</span>
-          </button>
-        </div>
 
-        <!-- =============================================================== -->
-        <!-- SINGLE ENTRY TRAVEL LOG FORM                                    -->
-        <!-- =============================================================== -->
-        <section id="form-card-container" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 shadow-sm transition-all">
+          <!-- Onboarding Hint when Master Tables are Empty -->
+          <div id="empty-master-hint" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-circle-info"></i>
+              </div>
+              <div class="text-xs sm:text-sm text-amber-950">
+                <p class="font-bold">ยังตั้งค่าไม่ครบ — ต้องเพิ่มข้อมูลหลักก่อนจึงจะบันทึกเที่ยววิ่งได้สะดวก</p>
+                <p id="empty-master-hint-text" class="text-amber-800 text-xs mt-0.5">
+                  กรุณาเพิ่ม ทะเบียนรถ, รายชื่อคนขับ, โครงการ และเส้นทาง ก่อนเริ่มบันทึกเที่ยววิ่ง
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              id="btn-goto-backoffice-hint"
+              class="hidden min-h-[40px] px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold items-center gap-1.5 transition cursor-pointer shrink-0"
+            >
+              <i class="fa-solid fa-sliders text-amber-400"></i>
+              <span>เริ่มตั้งค่า</span>
+            </button>
+          </div>
+
+          <!-- STEP GUIDE: 3 ขั้นตอนการใช้งาน -->
+          <div id="step-guide" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" id="step-1" class="text-left bg-white rounded-2xl p-4 border-2 border-slate-200 hover:border-amber-400 shadow-sm flex items-start gap-3 transition cursor-pointer">
+              <span id="step-1-num" class="w-9 h-9 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-base font-bold shrink-0">1</span>
+              <span class="min-w-0">
+                <span class="block text-sm font-bold text-slate-900">ตั้งค่ารายชื่อ รถ และเส้นทาง</span>
+                <span class="block text-[11px] text-slate-500">ทำครั้งแรกครั้งเดียว (แอดมิน)</span>
+                <span id="step-1-status" class="block text-xs font-semibold mt-1 text-amber-700">กำลังตรวจสอบ...</span>
+              </span>
+            </button>
+            <button type="button" id="step-2" class="text-left bg-white rounded-2xl p-4 border-2 border-slate-200 hover:border-indigo-400 shadow-sm flex items-start gap-3 transition cursor-pointer">
+              <span class="w-9 h-9 rounded-full bg-indigo-100 text-indigo-800 flex items-center justify-center text-base font-bold shrink-0">2</span>
+              <span class="min-w-0">
+                <span class="block text-sm font-bold text-slate-900">บันทึกเที่ยววิ่ง</span>
+                <span class="block text-[11px] text-slate-500">ทำทุกวัน — กรอกทีละเที่ยว</span>
+                <span id="step-2-status" class="block text-xs font-semibold mt-1 text-indigo-700">วันนี้ยังไม่ได้บันทึก</span>
+              </span>
+            </button>
+            <button type="button" id="step-3" class="text-left bg-white rounded-2xl p-4 border-2 border-slate-200 hover:border-emerald-400 shadow-sm flex items-start gap-3 transition cursor-pointer">
+              <span class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-base font-bold shrink-0">3</span>
+              <span class="min-w-0">
+                <span class="block text-sm font-bold text-slate-900">ออกเอกสาร Excel / ชีต</span>
+                <span class="block text-[11px] text-slate-500">แยกสำเนาและใบเบิกตามแต่ละโครงการ</span>
+                <span class="block text-xs font-semibold mt-1 text-emerald-700">เลือกงวด → กดส่งออก</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Quick Menu Cards -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3.5">
+            <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-grid-2 text-amber-500"></i>
+              <span>ทางลัดเข้าเมนูแต่ละหน้า</span>
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+              <button type="button" data-page="entry" class="p-4 rounded-xl border border-slate-200 hover:border-zinc-900 hover:bg-slate-50 text-left transition cursor-pointer space-y-1.5">
+                <div class="w-10 h-10 rounded-xl bg-zinc-900 text-amber-400 flex items-center justify-center">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </div>
+                <p class="text-sm font-bold text-slate-900">บันทึกเที่ยววิ่ง</p>
+                <p class="text-xs text-slate-500">เพิ่มเที่ยววิ่งใหม่ หรือคัดลอกคิวจากเมื่อวาน</p>
+              </button>
+
+              <button type="button" data-page="logs" class="p-4 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/40 text-left transition cursor-pointer space-y-1.5">
+                <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                  <i class="fa-solid fa-table-list"></i>
+                </div>
+                <p class="text-sm font-bold text-slate-900">รายการเที่ยววิ่ง</p>
+                <p class="text-xs text-slate-500">ดูตาราง กรองตามโครงการ/งวด แก้ไข และลบรายการ</p>
+              </button>
+
+              <button type="button" data-page="excel" class="p-4 rounded-xl border border-slate-200 hover:border-sky-500 hover:bg-sky-50/40 text-left transition cursor-pointer space-y-1.5">
+                <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+                  <i class="fa-solid fa-file-excel"></i>
+                </div>
+                <p class="text-sm font-bold text-slate-900">ไฟล์ Excel แยกโครงการ</p>
+                <p class="text-xs text-slate-500">ผูกไฟล์ เขียนทับ และโหลดสำเนา/ใบเบิกแยกแต่ละโครงการ</p>
+              </button>
+
+              <button type="button" data-page="gsheet" class="p-4 rounded-xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/40 text-left transition cursor-pointer space-y-1.5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                  <i class="fa-brands fa-google"></i>
+                </div>
+                <p class="text-sm font-bold text-slate-900">Google Sheets ออนไลน์</p>
+                <p class="text-xs text-slate-500">ผูกชีตและไหลข้อมูลสำเนา/ใบเบิกแยกแต่ละโครงการ</p>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PAGE 2: บันทึกเที่ยววิ่ง (Single Entry Form)                        -->
+        <!-- =================================================================== -->
+        <section id="page-entry" data-page-section="entry" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">บันทึกเที่ยววิ่ง</h2>
+              <p class="text-xs text-slate-500">กรอกข้อมูลการเดินทางพนักงาน — ระบบแนะนำรถ โครงการ และเส้นทางที่ผูกไว้ให้อัตโนมัติ</p>
+            </div>
+            <button type="button" data-page="logs" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition">
+              <i class="fa-solid fa-table-list text-indigo-600"></i>
+              <span>ดูรายการเที่ยววิ่งทั้งหมด</span>
+            </button>
+          </div>
+
+          <!-- SINGLE ENTRY TRAVEL LOG FORM -->
+          <section id="form-card-container" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 shadow-sm transition-all">
           <div id="form-header-bar" class="rounded-t-2xl px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
               <div id="form-mode-icon" class="w-9 h-9 rounded-xl bg-zinc-900 text-amber-400 flex items-center justify-center text-sm shrink-0">
@@ -898,63 +1068,61 @@
             </div>
           </form>
         </section>
+        </section>
 
-        <!-- =============================================================== -->
-        <!-- FILTER BAR + DUAL EXCELJS EXPORT + TRAVEL LOGS TABLE            -->
-        <!-- =============================================================== -->
-        <section id="logs-section" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-
-          <!-- Table Header & 2 ExcelJS Export Buttons -->
-          <div class="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-table-list"></i>
-              </div>
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <h2 class="text-base font-bold text-slate-900">ขั้นที่ 3: เที่ยววิ่งที่บันทึกแล้ว และออกเอกสาร</h2>
-                  <span id="logs-count-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">
-                    0 รายการ
-                  </span>
+        <!-- =================================================================== -->
+        <!-- PAGE 4: ไฟล์ Excel แยกโครงการ (Local Binding + Quick Download)      -->
+        <!-- =================================================================== -->
+        <section id="page-excel" data-page-section="excel" class="hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-file-excel text-lg"></i>
                 </div>
-                <p class="text-xs text-slate-500">วิธีออกเอกสาร: ① เลือกโครงการด้านล่าง ② กดปุ่มงวด (1-15 หรือ 16-สิ้นเดือน) ③ กดปุ่มดาวน์โหลดสีเขียว หรือสีดำ</p>
+                <div>
+                  <h2 class="text-base font-bold text-slate-900">ส่งออกและผูกไฟล์ Excel แยกแต่ละโครงการ</h2>
+                  <p class="text-xs text-slate-500">เลือกงวดด้านล่าง แล้วกดผูกไฟล์ / เขียนทับ / ดาวน์โหลดแยกสำเนาและใบเบิกของแต่ละโครงการได้เลย</p>
+                </div>
+              </div>
+
+              <!-- 2 Main ExcelJS Export Buttons -->
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  id="btn-export-zone"
+                  class="min-h-[40px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-2 transition cursor-pointer"
+                >
+                  <i class="fa-solid fa-file-excel"></i>
+                  <span>ดาวน์โหลดสำเนาโซน (รวม)</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="btn-export-billing"
+                  class="min-h-[40px] px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 active:bg-black text-white text-xs sm:text-sm font-semibold shadow-sm border border-amber-400/30 flex items-center gap-2 transition cursor-pointer"
+                >
+                  <i class="fa-solid fa-file-invoice-dollar text-amber-400"></i>
+                  <span>ดาวน์โหลดใบเบิก (เลือกโครงการ)</span>
+                </button>
               </div>
             </div>
 
-            <!-- 2 Main ExcelJS Export Buttons -->
-            <div class="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                id="btn-export-zone"
-                class="min-h-[42px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-2 transition cursor-pointer"
-              >
-                <i class="fa-solid fa-file-excel"></i>
-                <span>ดาวน์โหลดสำเนาโซน (Excel)</span>
-              </button>
-
-              <button
-                type="button"
-                id="btn-export-billing"
-                class="min-h-[42px] px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 active:bg-black text-white text-xs sm:text-sm font-semibold shadow-sm border border-amber-400/30 flex items-center gap-2 transition cursor-pointer"
-              >
-                <i class="fa-solid fa-file-invoice-dollar text-amber-400"></i>
-                <span>ดาวน์โหลดใบเบิก (Excel)</span>
-              </button>
-
-              <button
-                type="button"
-                id="btn-clear-all-logs"
-                class="hidden min-h-[42px] px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold items-center gap-1.5 transition cursor-pointer"
-                title="ล้างรายการบันทึกทั้งหมด (เฉพาะแอดมิน)"
-              >
-                <i class="fa-solid fa-trash-can"></i>
-                <span class="hidden sm:inline">ล้างทั้งหมด</span>
-              </button>
+            <!-- Synchronized Quick Period Bar for Excel Page -->
+            <div class="px-5 sm:px-6 py-3 bg-white border-b border-slate-200 flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-slate-600">
+                <i class="fa-solid fa-calendar-check text-amber-500 mr-1"></i>งวดข้อมูลที่จะส่งออก:
+              </span>
+              <input type="month" data-sync-month="1" class="min-h-[32px] px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs font-medium" />
+              <button type="button" data-quick-period="1-15" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold cursor-pointer">งวด 1-15</button>
+              <button type="button" data-quick-period="16-end" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold cursor-pointer">งวด 16-สิ้นเดือน</button>
+              <button type="button" data-quick-period="today" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-medium cursor-pointer">วันนี้</button>
+              <button type="button" data-quick-period="all" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 text-xs font-medium cursor-pointer">แสดงทั้งหมด</button>
+              <span id="excel-period-label" class="ml-auto text-xs font-semibold text-indigo-700">แสดงทุกงวดวันที่</span>
             </div>
-          </div>
 
-          <!-- Excel Local File Binding Bar (ผูกไฟล์สำเนา & ผูกไฟล์ใบเบิก — File System Access API) -->
-          <div id="file-binding-bar" class="px-5 sm:px-6 py-3.5 bg-gradient-to-r from-amber-50/60 via-white to-sky-50/60 border-b border-slate-200 space-y-2.5">
+            <!-- Excel Local File Binding Bar (ผูกไฟล์สำเนา & ผูกไฟล์ใบเบิก — File System Access API) -->
+            <div id="file-binding-bar" class="px-5 sm:px-6 py-4 bg-gradient-to-r from-amber-50/40 via-white to-sky-50/40 space-y-3">
             <p class="text-xs text-slate-600">
               <i class="fa-solid fa-link text-amber-600 mr-1"></i><strong>ผูกไฟล์ Excel ในเครื่อง (ไม่บังคับ — ใช้กับ Chrome/Edge บนคอมพิวเตอร์)</strong>:
               เลือกไฟล์ไว้ครั้งเดียว แล้วระบบจะเขียนข้อมูลล่าสุดลงไฟล์นั้นให้ ไม่ต้องดาวน์โหลดใหม่ทุกครั้ง
@@ -1059,7 +1227,7 @@
                   </button>
                 </div>
               </div>
-              <div id="excel-per-site-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5 max-h-80 overflow-y-auto pr-0.5"></div>
+              <div id="excel-per-site-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5"></div>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -1073,23 +1241,33 @@
               </label>
 
               <span id="fs-api-unsupported-note" class="hidden text-[11px] text-amber-700 font-medium">
-                <i class="fa-solid fa-circle-info mr-1"></i>เบราว์เซอร์นี้ไม่รองรับการผูกไฟล์บนเครื่องโดยตรง (แนะนำ Google Chrome หรือ Microsoft Edge บน PC — หรือกดปุ่ม "ดาวน์โหลด (Excel)" ด้านบนแทน)
+                <i class="fa-solid fa-circle-info mr-1"></i>เบราว์เซอร์นี้ไม่รองรับการผูกไฟล์บนเครื่องโดยตรง (แนะนำ Google Chrome หรือ Microsoft Edge บน PC — หรือกดปุ่ม "โหลด" แทน)
               </span>
             </div>
           </div>
+          </div>
+        </section>
 
-          <!-- Google Sheets Online Sync Bar (ไหลลง Google Sheets — ใช้ได้ทั้งคอมและมือถือ) -->
-          <div id="gsheet-binding-bar" class="px-5 sm:px-6 py-3.5 bg-gradient-to-r from-emerald-50/70 via-white to-teal-50/70 border-b border-slate-200 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="text-xs text-slate-700">
-                <i class="fa-solid fa-table text-emerald-600 mr-1"></i><strong>ไหลข้อมูลลง Google Sheets ออนไลน์ (ใช้ได้ทั้งคอมและมือถือ)</strong>:
-                ตั้งค่าครั้งเดียว แล้วกดไหลข้อมูลลงชีตหรือปล่อยให้อัปเดตอัตโนมัติได้ทันที
-              </p>
+        <!-- =================================================================== -->
+        <!-- PAGE 5: Google Sheets ออนไลน์ (Online Sync + History)               -->
+        <!-- =================================================================== -->
+        <section id="page-gsheet" data-page-section="gsheet" class="hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                  <i class="fa-brands fa-google text-lg"></i>
+                </div>
+                <div>
+                  <h2 class="text-base font-bold text-slate-900">ไหลข้อมูลลง Google Sheets ออนไลน์ (แยกแต่ละโครงการ)</h2>
+                  <p class="text-xs text-slate-500">ใช้ได้ทั้งคอมพิวเตอร์และมือถือ — ตั้งค่าครั้งเดียวแล้วกดไหลลงชีตของแต่ละโครงการได้ทันที</p>
+                </div>
+              </div>
               <div class="flex flex-wrap items-center gap-2 shrink-0">
                 <button
                   type="button"
                   id="btn-gsheet-history"
-                  class="min-h-[32px] px-3 py-1 rounded-lg bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 shadow-xs transition cursor-pointer"
+                  class="min-h-[36px] px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 shadow-xs transition cursor-pointer"
                 >
                   <i class="fa-solid fa-clock-rotate-left text-emerald-600"></i>
                   <span>บันทึกประวัติการไหล</span>
@@ -1098,12 +1276,28 @@
                 <button
                   type="button"
                   id="btn-gsheet-guide"
-                  class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 underline cursor-pointer shrink-0"
+                  class="min-h-[36px] px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold cursor-pointer shrink-0 transition"
                 >
                   <i class="fa-solid fa-code mr-1"></i>วิธีผูก &amp; คัดลอกโค้ด Apps Script
                 </button>
               </div>
             </div>
+
+            <!-- Synchronized Quick Period Bar for Google Sheets Page -->
+            <div class="px-5 sm:px-6 py-3 bg-white border-b border-slate-200 flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-slate-600">
+                <i class="fa-solid fa-calendar-check text-emerald-600 mr-1"></i>งวดข้อมูลที่จะไหลลงชีต:
+              </span>
+              <input type="month" data-sync-month="1" class="min-h-[32px] px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs font-medium" />
+              <button type="button" data-quick-period="1-15" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold cursor-pointer">งวด 1-15</button>
+              <button type="button" data-quick-period="16-end" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold cursor-pointer">งวด 16-สิ้นเดือน</button>
+              <button type="button" data-quick-period="today" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-medium cursor-pointer">วันนี้</button>
+              <button type="button" data-quick-period="all" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 text-xs font-medium cursor-pointer">แสดงทั้งหมด</button>
+              <span id="gsheet-period-label" class="ml-auto text-xs font-semibold text-emerald-700">แสดงทุกงวดวันที่</span>
+            </div>
+
+            <!-- Google Sheets Online Sync Bar -->
+            <div id="gsheet-binding-bar" class="px-5 sm:px-6 py-4 bg-gradient-to-r from-emerald-50/40 via-white to-teal-50/40 space-y-3">
 
             <div class="grid grid-cols-1 xl:grid-cols-2 gap-2.5">
 
@@ -1205,7 +1399,7 @@
                   </button>
                 </div>
               </div>
-              <div id="gsheet-per-site-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5 max-h-80 overflow-y-auto pr-0.5"></div>
+              <div id="gsheet-per-site-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5"></div>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -1237,8 +1431,56 @@
               ></button>
             </div>
           </div>
+          </div>
+        </section>
 
-          <!-- Filter Controls -->
+        <!-- =================================================================== -->
+        <!-- PAGE 3: รายการเที่ยววิ่ง (Filters + Table)                          -->
+        <!-- =================================================================== -->
+        <section id="page-logs" data-page-section="logs" class="hidden space-y-4">
+          <section id="logs-section" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-table-list"></i>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="text-base font-bold text-slate-900">รายการเที่ยววิ่งที่บันทึกแล้ว</h2>
+                    <span id="logs-count-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">
+                      0 รายการ
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-500">กรองตามโครงการ ประเภทงาน งวดวันที่ หรือค้นหา — กดแก้ไขจะพาไปหน้าบันทึกเที่ยววิ่งทันที</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-page="entry" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition">
+                  <i class="fa-solid fa-plus text-amber-400"></i>
+                  <span>บันทึกเที่ยววิ่งใหม่</span>
+                </button>
+                <button type="button" data-page="excel" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition">
+                  <i class="fa-solid fa-file-excel"></i>
+                  <span>ไปหน้า Excel</span>
+                </button>
+                <button type="button" data-page="gsheet" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition">
+                  <i class="fa-brands fa-google"></i>
+                  <span>ไปหน้า Google Sheets</span>
+                </button>
+                <button
+                  type="button"
+                  id="btn-clear-all-logs"
+                  class="hidden min-h-[38px] px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold items-center gap-1.5 transition cursor-pointer"
+                  title="ล้างรายการบันทึกทั้งหมด (เฉพาะแอดมิน)"
+                >
+                  <i class="fa-solid fa-trash-can"></i>
+                  <span class="hidden sm:inline">ล้างทั้งหมด</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Filter Controls -->
           <div class="px-5 sm:px-6 py-4 bg-white border-b border-slate-200 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
               <!-- Filter: ไซต์งาน / โครงการ -->
@@ -1376,71 +1618,20 @@
             </div>
             <p class="text-sm font-bold text-slate-700">ยังไม่มีเที่ยววิ่งในช่วงที่เลือก</p>
             <p class="text-xs text-slate-500 mt-1">
-              บันทึกเที่ยวแรกจากฟอร์มขั้นที่ 2 ด้านบน หรือกด "แสดงทั้งหมด" เพื่อดูทุกวัน
+              กดปุ่ม "บันทึกเที่ยววิ่งใหม่" ด้านบน หรือกด "แสดงทั้งหมด" เพื่อดูทุกวัน
             </p>
           </div>
+          </section>
         </section>
 
-      </div>
+        <!-- =================================================================== -->
+        <!-- BACK-OFFICE PAGES (แยกแต่ละหน้าตามเมนูด้านซ้าย — เฉพาะแอดมิน)       -->
+        <!-- =================================================================== -->
+        <div id="view-back-office" class="space-y-5">
 
-      <!-- =================================================================== -->
-      <!-- VIEW B: BACK-OFFICE (ระบบหลังบ้าน — 4 ตารางข้อมูลหลัก + โควต้า)       -->
-      <!-- =================================================================== -->
-      <div id="view-back-office" class="hidden space-y-5">
-
-        <!-- Back-Office Intro -->
-        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs sm:text-sm text-amber-950">
-          <p class="font-bold"><i class="fa-solid fa-circle-info mr-1"></i>ขั้นที่ 1: ตั้งค่า (ทำครั้งแรกครั้งเดียว)</p>
-          <p class="mt-1 text-amber-900">ทำตามลำดับ 1 → 4 ด้านล่าง: เพิ่มทะเบียนรถ → เพิ่มคนขับ (เลือกรถประจำตัว) → เพิ่มโครงการ → เพิ่มเส้นทาง เสร็จแล้วกลับไปที่ "บันทึกเที่ยววิ่ง" ได้เลย</p>
-        </div>
-
-        <!-- Back-Office Sub-Navigation Tabs -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm">
-          <div class="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              id="bo-tab-vehicles"
-              class="min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-zinc-900 text-white shadow-sm cursor-pointer"
-            >
-              <i class="fa-solid fa-truck-front text-amber-400"></i>
-              <span>1. ทะเบียนรถ</span>
-              <span id="count-vehicles" class="px-2 py-0.5 rounded-full bg-white/15 text-[11px]">0</span>
-            </button>
-
-            <button
-              type="button"
-              id="bo-tab-workers"
-              class="min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer"
-            >
-              <i class="fa-solid fa-id-card"></i>
-              <span>2. รายชื่อคนขับ</span>
-              <span id="count-workers" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px]">0</span>
-            </button>
-
-            <button
-              type="button"
-              id="bo-tab-sites"
-              class="min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer"
-            >
-              <i class="fa-solid fa-building"></i>
-              <span>3. โครงการ</span>
-              <span id="count-sites" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px]">0</span>
-            </button>
-
-            <button
-              type="button"
-              id="bo-tab-routes"
-              class="min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer"
-            >
-              <i class="fa-solid fa-route"></i>
-              <span>4. เส้นทาง</span>
-              <span id="count-routes" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px]">0</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- PANEL 1: ทะเบียนรถ (/api/master/vehicles) -->
-        <section id="bo-panel-vehicles" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <!-- PAGE 6: 1. ทะเบียนรถ -->
+          <div id="page-bo-vehicles" data-page-section="bo-vehicles" class="hidden space-y-4">
+            <section id="bo-panel-vehicles" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200">
             <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
               <i class="fa-solid fa-truck-front text-indigo-600"></i>
@@ -1476,15 +1667,12 @@
               </button>
             </div>
           </div>
-        </section>
+            </section>
+          </div>
 
-        <!-- Shared Datalists for Back-Office Bindings -->
-        <datalist id="dl-bo-sites"></datalist>
-        <datalist id="dl-bo-origins"></datalist>
-        <datalist id="dl-bo-destinations"></datalist>
-
-        <!-- PANEL 2: รายชื่อคนขับ (/api/master/workers) -->
-        <section id="bo-panel-workers" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <!-- PAGE 7: 2. รายชื่อคนขับ -->
+          <div id="page-bo-workers" data-page-section="bo-workers" class="hidden space-y-4">
+            <section id="bo-panel-workers" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200">
             <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
               <i class="fa-solid fa-id-card text-indigo-600"></i>
@@ -1572,10 +1760,12 @@
               </button>
             </div>
           </div>
-        </section>
+            </section>
+          </div>
 
-        <!-- PANEL 3: ไซต์งาน / โครงการ (/api/master/sites) -->
-        <section id="bo-panel-sites" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <!-- PAGE 8: 3. โครงการ -->
+          <div id="page-bo-sites" data-page-section="bo-sites" class="hidden space-y-4">
+            <section id="bo-panel-sites" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200">
             <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
               <i class="fa-solid fa-building text-amber-600"></i>
@@ -1654,10 +1844,12 @@
               </button>
             </div>
           </div>
-        </section>
+            </section>
+          </div>
 
-        <!-- PANEL 4: เส้นทาง / ที่หมาย (/api/master/routes) -->
-        <section id="bo-panel-routes" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <!-- PAGE 9: 4. เส้นทาง -->
+          <div id="page-bo-routes" data-page-section="bo-routes" class="hidden space-y-4">
+            <section id="bo-panel-routes" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200">
             <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
               <i class="fa-solid fa-route text-emerald-600"></i>
@@ -1802,69 +1994,77 @@
               </button>
             </div>
           </div>
-        </section>
-
-        <!-- Storage Quota Card (Admin Settings) -->
-        <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div class="flex-1 space-y-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <i class="fa-solid fa-hard-drive text-indigo-600"></i>
-                  <span>พื้นที่เก็บข้อมูล</span>
-                </h3>
-                <span id="quota-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">ปกติ</span>
-              </div>
-              <div class="flex items-center justify-between text-xs font-medium text-slate-600">
-                <span id="quota-progress-label">ใช้งานแล้ว 0 / 10,000 รายการ (0%)</span>
-              </div>
-              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
-                <div id="quota-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
-              </div>
-            </div>
-
-            <form id="form-settings-quota" class="flex items-end gap-2 shrink-0">
-              <div>
-                <label for="input-max-storage-limit" class="block text-xs font-semibold text-slate-600 mb-1">ขีดจำกัดรายการสูงสุด</label>
-                <input
-                  type="number"
-                  id="input-max-storage-limit"
-                  min="1"
-                  step="1"
-                  class="w-36 min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600"
-                />
-              </div>
-              <button
-                type="submit"
-                class="min-h-[40px] px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition cursor-pointer"
-              >
-                บันทึก
-              </button>
-            </form>
+            </section>
           </div>
-        </section>
 
-      </div>
+          <!-- PAGE 10: พื้นที่เก็บข้อมูล (Storage Quota) -->
+          <div id="page-bo-quota" data-page-section="bo-quota" class="hidden space-y-4">
+            <section id="bo-panel-quota" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+              <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex-1 space-y-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                      <i class="fa-solid fa-hard-drive text-indigo-600"></i>
+                      <span>พื้นที่เก็บข้อมูล (Storage Quota)</span>
+                    </h3>
+                    <span id="quota-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">ปกติ</span>
+                  </div>
+                  <div class="flex items-center justify-between text-xs font-medium text-slate-600">
+                    <span id="quota-progress-label">ใช้งานแล้ว 0 / 10,000 รายการ (0%)</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                    <div id="quota-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                  </div>
+                </div>
 
-    </main>
+                <form id="form-settings-quota" class="flex items-end gap-2 shrink-0">
+                  <div>
+                    <label for="input-max-storage-limit" class="block text-xs font-semibold text-slate-600 mb-1">ขีดจำกัดรายการสูงสุด</label>
+                    <input
+                      type="number"
+                      id="input-max-storage-limit"
+                      min="1"
+                      step="1"
+                      class="w-36 min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    class="min-h-[40px] px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition cursor-pointer"
+                  >
+                    บันทึก
+                  </button>
+                </form>
+              </div>
+            </section>
+          </div>
 
-    <!-- Mobile Bottom Navigation Bar -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 shadow-lg px-3 py-2 flex items-center justify-around gap-2">
-      <button
-        type="button"
-        id="mobile-nav-front"
-        class="flex-1 min-h-[44px] rounded-xl bg-zinc-900 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
-      >
-        <i class="fa-solid fa-clipboard-list text-amber-400"></i>
-        <span>บันทึกเที่ยววิ่ง</span>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar (< lg) -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 shadow-lg px-2 py-1.5 grid grid-cols-5 gap-1">
+      <button type="button" data-page="dashboard" class="mobile-nav-item min-h-[44px] rounded-xl text-[11px] font-semibold flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <i class="fa-solid fa-house text-sm"></i>
+        <span>ภาพรวม</span>
       </button>
-      <button
-        type="button"
-        id="mobile-nav-back"
-        class="hidden flex-1 min-h-[44px] rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold items-center justify-center gap-1.5 cursor-pointer"
-      >
-        <i class="fa-solid fa-sliders text-amber-500"></i>
-        <span>ตั้งค่า</span>
+      <button type="button" data-page="entry" class="mobile-nav-item min-h-[44px] rounded-xl text-[11px] font-semibold flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <i class="fa-solid fa-pen-to-square text-sm"></i>
+        <span>บันทึก</span>
+      </button>
+      <button type="button" data-page="logs" class="mobile-nav-item min-h-[44px] rounded-xl text-[11px] font-semibold flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <i class="fa-solid fa-table-list text-sm"></i>
+        <span>รายการ</span>
+      </button>
+      <button type="button" data-page="excel" class="mobile-nav-item min-h-[44px] rounded-xl text-[11px] font-semibold flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <i class="fa-solid fa-file-excel text-sm"></i>
+        <span>Excel</span>
+      </button>
+      <button type="button" id="btn-mobile-bottom-menu" class="min-h-[44px] rounded-xl bg-slate-100 text-slate-700 text-[11px] font-semibold flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <i class="fa-solid fa-bars text-sm"></i>
+        <span>เมนู</span>
       </button>
     </nav>
 
@@ -1873,6 +2073,6 @@
   <!-- Vendored ExcelJS + Dual Export Engine + Main Frontend Logic -->
   <script src="/vendor/exceljs.min.js?v=6"></script>
   <script src="/excel-export.js?v=7"></script>
-  <script src="/app.js?v=24"></script>
+  <script src="/app.js?v=25"></script>
 </body>
 </html>
