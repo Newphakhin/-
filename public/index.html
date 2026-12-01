@@ -1480,12 +1480,15 @@
               </div>
             </div>
 
-            <!-- Filter Controls -->
+            <!-- Filter Controls (จัดระเบียบ 3 แถว: ตัวกรองหลัก / ค้นหา-วันที่-เรียงลำดับ / งวดและตัวกรองงานค้าง) -->
           <div class="px-5 sm:px-6 py-4 bg-white border-b border-slate-200 space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
-              <!-- Filter: ไซต์ -->
-              <div class="lg:col-span-3">
-                <label for="filter-site" class="block text-xs font-semibold text-slate-600 mb-1">ไซต์</label>
+
+            <!-- Row 1: 4 ตัวกรองหลัก (ไซต์ / แคมป์ / คนขับ / ทะเบียนรถ) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+              <div>
+                <label for="filter-site" class="block text-xs font-semibold text-slate-600 mb-1">
+                  <i class="fa-solid fa-building text-amber-500 mr-1"></i>ไซต์
+                </label>
                 <select
                   id="filter-site"
                   class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 transition"
@@ -1494,7 +1497,88 @@
                 </select>
               </div>
 
-              <!-- Filter: ประเภทงาน -->
+              <div>
+                <label for="filter-camp" class="block text-xs font-semibold text-slate-600 mb-1">
+                  <i class="fa-solid fa-route text-emerald-600 mr-1"></i>แคมป์
+                </label>
+                <select
+                  id="filter-camp"
+                  class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 transition"
+                >
+                  <option value="">-- ทุกแคมป์ --</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="filter-worker" class="block text-xs font-semibold text-slate-600 mb-1">
+                  <i class="fa-solid fa-id-card text-indigo-600 mr-1"></i>คนขับ
+                </label>
+                <select
+                  id="filter-worker"
+                  class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 transition"
+                >
+                  <option value="">-- คนขับทุกคน --</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="filter-vehicle" class="block text-xs font-semibold text-slate-600 mb-1">
+                  <i class="fa-solid fa-truck-front text-sky-600 mr-1"></i>ทะเบียนรถ
+                </label>
+                <select
+                  id="filter-vehicle"
+                  class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 transition"
+                >
+                  <option value="">-- รถทุกคัน --</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Row 2: ค้นหาด่วน / ตั้งแต่วันที่ / ถึงวันที่ / ประเภทงาน / เรียงลำดับ -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+              <div class="sm:col-span-2 lg:col-span-4">
+                <label for="filter-search" class="block text-xs font-semibold text-slate-600 mb-1">
+                  <i class="fa-solid fa-magnifying-glass text-slate-400 mr-1"></i>ค้นหาด่วน
+                </label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
+                    <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                  </span>
+                  <input
+                    type="text"
+                    id="filter-search"
+                    placeholder="พิมพ์ชื่อคนขับ, ทะเบียน, ไซต์, แคมป์, หมายเหตุ..."
+                    class="w-full min-h-[40px] pl-9 pr-8 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 transition"
+                  />
+                  <button
+                    type="button"
+                    id="btn-clear-filter-search"
+                    title="ล้างคำค้นหา"
+                    class="hidden absolute inset-y-0 right-0 pr-2.5 items-center text-slate-400 hover:text-rose-600 cursor-pointer"
+                  >
+                    <i class="fa-solid fa-circle-xmark text-xs"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-2">
+                <label for="filter-date-from" class="block text-xs font-semibold text-slate-600 mb-1">ตั้งแต่วันที่</label>
+                <input
+                  type="date"
+                  id="filter-date-from"
+                  class="w-full min-h-[40px] px-2.5 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 transition"
+                />
+              </div>
+
+              <div class="lg:col-span-2">
+                <label for="filter-date-to" class="block text-xs font-semibold text-slate-600 mb-1">ถึงวันที่</label>
+                <input
+                  type="date"
+                  id="filter-date-to"
+                  class="w-full min-h-[40px] px-2.5 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 transition"
+                />
+              </div>
+
               <div class="lg:col-span-2">
                 <label for="filter-trip-type" class="block text-xs font-semibold text-slate-600 mb-1">ประเภทงาน</label>
                 <select
@@ -1507,83 +1591,105 @@
                 </select>
               </div>
 
-              <!-- Filter: ตั้งแต่วันที่ -->
               <div class="lg:col-span-2">
-                <label for="filter-date-from" class="block text-xs font-semibold text-slate-600 mb-1">ตั้งแต่วันที่</label>
-                <input
-                  type="date"
-                  id="filter-date-from"
-                  class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 transition"
-                />
-              </div>
-
-              <!-- Filter: ถึงวันที่ -->
-              <div class="lg:col-span-2">
-                <label for="filter-date-to" class="block text-xs font-semibold text-slate-600 mb-1">ถึงวันที่</label>
-                <input
-                  type="date"
-                  id="filter-date-to"
-                  class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 transition"
-                />
-              </div>
-
-              <!-- Filter: ค้นหา -->
-              <div class="sm:col-span-2 lg:col-span-3">
-                <label for="filter-search" class="block text-xs font-semibold text-slate-600 mb-1">ค้นหา</label>
-                <div class="relative">
-                  <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
-                    <i class="fa-solid fa-magnifying-glass text-xs"></i>
-                  </span>
-                  <input
-                    type="text"
-                    id="filter-search"
-                    placeholder="คนขับ, ทะเบียนรถ, ต้นทาง, ปลายทาง..."
-                    class="w-full min-h-[40px] pl-9 pr-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 transition"
-                  />
-                </div>
+                <label for="filter-sort" class="block text-xs font-semibold text-slate-600 mb-1">
+                  <i class="fa-solid fa-arrow-down-short-wide text-slate-400 mr-1"></i>เรียงลำดับ
+                </label>
+                <select
+                  id="filter-sort"
+                  class="w-full min-h-[40px] px-2.5 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 transition"
+                >
+                  <option value="date_desc">วันที่ล่าสุดก่อน</option>
+                  <option value="date_asc">วันที่เก่าสุดก่อน</option>
+                  <option value="site_asc">ตามไซต์ (ก-ฮ)</option>
+                  <option value="worker_asc">ตามคนขับ (ก-ฮ)</option>
+                  <option value="time_asc">ตามเวลาออก (เช้า→เย็น)</option>
+                </select>
               </div>
             </div>
 
-            <!-- Quick Period Buttons Row -->
-            <div class="flex flex-wrap items-center gap-2 pt-1">
-              <span class="text-xs font-semibold text-slate-500 mr-1">
-                <i class="fa-solid fa-bolt text-amber-500 mr-1"></i>เลือกงวด (เลือกเดือนก่อน):
-              </span>
-              <input
-                type="month"
-                id="filter-month"
-                title="เลือกเดือนสำหรับปุ่มงวดวันที่ 1-15 และ 16-สิ้นเดือน"
-                class="min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-600"
-              />
-              <button
-                type="button"
-                id="btn-period-1-15"
-                class="min-h-[34px] px-3 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold transition cursor-pointer"
-              >
-                งวดวันที่ 1 - 15
-              </button>
-              <button
-                type="button"
-                id="btn-period-16-end"
-                class="min-h-[34px] px-3 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold transition cursor-pointer"
-              >
-                งวดวันที่ 16 - สิ้นเดือน
-              </button>
-              <button
-                type="button"
-                id="btn-period-today"
-                class="min-h-[34px] px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-medium transition cursor-pointer"
-              >
-                วันนี้
-              </button>
-              <button
-                type="button"
-                id="btn-period-all"
-                class="min-h-[34px] px-3 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 text-xs font-medium transition cursor-pointer"
-              >
-                แสดงทั้งหมด
-              </button>
-              <span id="filter-period-label" class="ml-auto text-xs font-semibold text-slate-500"></span>
+            <!-- Row 3: แถบงวดวันที่ + ตัวกรองด่วนตรวจงานค้าง -->
+            <div class="p-2.5 rounded-xl bg-slate-50/90 border border-slate-200/80 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+              <!-- Quick Period Buttons -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-semibold text-slate-600 mr-1">
+                  <i class="fa-solid fa-bolt text-amber-500 mr-1"></i>เลือกงวด:
+                </span>
+                <input
+                  type="month"
+                  id="filter-month"
+                  title="เลือกเดือนสำหรับปุ่มงวดวันที่ 1-15 และ 16-สิ้นเดือน"
+                  class="min-h-[32px] px-2 py-1 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-600"
+                />
+                <button
+                  type="button"
+                  id="btn-period-1-15"
+                  class="min-h-[32px] px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold transition cursor-pointer"
+                >
+                  งวด 1 - 15
+                </button>
+                <button
+                  type="button"
+                  id="btn-period-16-end"
+                  class="min-h-[32px] px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold transition cursor-pointer"
+                >
+                  งวด 16 - สิ้นเดือน
+                </button>
+                <button
+                  type="button"
+                  id="btn-period-today"
+                  class="min-h-[32px] px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-medium transition cursor-pointer"
+                >
+                  วันนี้
+                </button>
+                <button
+                  type="button"
+                  id="btn-period-all"
+                  class="min-h-[32px] px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 text-xs font-medium transition cursor-pointer"
+                >
+                  ทุกงวด
+                </button>
+              </div>
+
+              <!-- Quick Missing-Field Status Filters -->
+              <div class="flex flex-wrap items-center gap-1.5 pt-2 xl:pt-0 border-t xl:border-t-0 border-slate-200/80">
+                <span class="text-xs font-semibold text-slate-600 mr-0.5">
+                  <i class="fa-solid fa-filter text-indigo-500 mr-1"></i>ตรวจงานค้าง:
+                </span>
+                <button type="button" data-filter-status="" class="filter-status-btn min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer bg-zinc-900 text-white border-zinc-900">
+                  ทั้งหมด
+                </button>
+                <button type="button" data-filter-status="missing_time" class="filter-status-btn min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer bg-white hover:bg-amber-50 text-slate-700 border-slate-300">
+                  ยังไม่ใส่เวลา <span id="badge-missing-time" class="ml-0.5 text-[10px] opacity-80"></span>
+                </button>
+                <button type="button" data-filter-status="missing_pass" class="filter-status-btn min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer bg-white hover:bg-amber-50 text-slate-700 border-slate-300">
+                  ยังไม่ใส่คน <span id="badge-missing-pass" class="ml-0.5 text-[10px] opacity-80"></span>
+                </button>
+                <button type="button" data-filter-status="missing_price" class="filter-status-btn min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer bg-white hover:bg-amber-50 text-slate-700 border-slate-300">
+                  ยังไม่ใส่ราคา <span id="badge-missing-price" class="ml-0.5 text-[10px] opacity-80"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Row 4: ชิปตัวกรองที่กำลังใช้งาน + ยอดสรุป + ปุ่มล้างตัวกรอง -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                <div id="active-filter-chips" class="flex flex-wrap items-center gap-1.5"></div>
+                <span id="filter-period-label" class="text-xs font-medium text-slate-500">แสดงทุกงวดวันที่</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <span id="filter-result-summary" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
+                  0 เที่ยว • รวม 0.00 บาท
+                </span>
+                <button
+                  type="button"
+                  id="btn-reset-filters"
+                  class="hidden min-h-[30px] px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold items-center gap-1 cursor-pointer transition"
+                >
+                  <i class="fa-solid fa-rotate-left text-[10px]"></i>
+                  <span>ล้างตัวกรองทั้งหมด</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1618,7 +1724,7 @@
             </div>
             <p class="text-sm font-bold text-slate-700">ยังไม่มีเที่ยววิ่งในช่วงที่เลือก</p>
             <p class="text-xs text-slate-500 mt-1">
-              กดปุ่ม "บันทึกเที่ยววิ่งใหม่" ด้านบน หรือกด "แสดงทั้งหมด" เพื่อดูทุกวัน
+              กดปุ่ม "บันทึกเที่ยววิ่งใหม่" ด้านบน หรือกด "ล้างตัวกรองทั้งหมด" เพื่อดูทุกเที่ยววิ่ง
             </p>
           </div>
           </section>
@@ -2073,6 +2179,6 @@
   <!-- Vendored ExcelJS + Dual Export Engine + Main Frontend Logic -->
   <script src="/vendor/exceljs.min.js?v=6"></script>
   <script src="/excel-export.js?v=7"></script>
-  <script src="/app.js?v=26"></script>
+  <script src="/app.js?v=27"></script>
 </body>
 </html>

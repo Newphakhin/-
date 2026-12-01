@@ -29,6 +29,8 @@
     // Travel logs (filtered)
     logs: [],
     todayLogsCount: 0,
+    filterStatus: '', // '' | 'missing_time' | 'missing_pass' | 'missing_price'
+    activePeriodMode: 'all', // '1-15' | '16-end' | 'today' | 'all' | 'custom'
 
     // Form state
     editingLogId: null,
@@ -649,7 +651,6 @@
     state.todayLogsCount = (todayLogs || []).length;
     renderStepGuide();
     renderLogs();
-    renderFilterSummaryLabel();
     updateBindingUI();
     renderGoogleSheetsUI();
   }
@@ -1242,6 +1243,43 @@
         label: s.zone_name ? `${s.site_name} (โซน ${s.zone_name})` : s.site_name
       })),
       '-- ทุกไซต์ --'
+    );
+
+    // Filter camp dropdown (all routes + bound site origins)
+    const campSet = new Set();
+    for (const r of state.routes || []) {
+      if (r && r.origin) campSet.add(String(r.origin).trim());
+    }
+    for (const s of state.sites || []) {
+      const origs = Array.isArray(s.default_origins) ? s.default_origins : [s.default_origin];
+      for (const o of origs) {
+        if (o) campSet.add(String(o).trim());
+      }
+    }
+    populateSelect(
+      $('filter-camp'),
+      [...campSet].sort((a, b) => a.localeCompare(b, 'th')).map((c) => ({ value: c, label: c })),
+      '-- ทุกแคมป์ --'
+    );
+
+    // Filter worker dropdown
+    populateSelect(
+      $('filter-worker'),
+      state.workers.map((w) => ({
+        value: w.name,
+        label: w.default_vehicle ? `${w.name} (${w.default_vehicle})` : w.name
+      })),
+      '-- คนขับทุกคน --'
+    );
+
+    // Filter vehicle dropdown
+    populateSelect(
+      $('filter-vehicle'),
+      state.vehicles.map((v) => ({
+        value: v.license_plate,
+        label: v.active ? v.license_plate : `${v.license_plate} (ปิดใช้งาน)`
+      })),
+      '-- รถทุกคัน --'
     );
 
     // Back-office worker form default_vehicle dropdown
@@ -1969,12 +2007,128 @@
   // ==========================================================================
   // 8. Filters, Quick Periods & Travel Logs Table Rendering
   // ==========================================================================
+  function getLocalFilterValues() {
+    return {
+      camp: $('filter-camp') ? $('filter-camp').value.trim() : '',
+      worker: $('filter-worker') ? $('filter-worker').value.trim() : '',
+      vehicle: $('filter-vehicle') ? $('filter-vehicle').value.trim() : '',
+      sort: $('filter-sort') ? $('filter-sort').value : 'date_desc',
+      status: state.filterStatus || ''
+    };
+  }
+
+  function applyLocalLogsFilters(rawLogs) {
+    const lf = getLocalFilterValues();
+    let list = [...(rawLogs || [])];
+    if (lf.camp) {
+      list = list.filter(
+        (l) =>
+          l.origin === lf.camp ||
+          l.destination === lf.camp ||
+          String(l.route_sheet_name || '').includes(lf.camp)
+      );
+    }
+    if (lf.worker) {
+      list = list.filter((l) => l.worker_name === lf.worker);
+    }
+    if (lf.vehicle) {
+      list = list.filter((l) => l.license_plate === lf.vehicle);
+    }
+    if (lf.status === 'missing_time') {
+      list = list.filter((l) => !String(l.dep_time || '').trim());
+    } else if (lf.status === 'missing_pass') {
+      list = list.filter((l) => l.trip_type !== 'charter' && (l.passengers === null || l.passengers === undefined || l.passengers === ''));
+    } else if (lf.status === 'missing_price') {
+      list = list.filter((l) => !(Number(l.unit_price) > 0));
+    }
+
+    const timeKey = (r) => String((r && (r.dep_time || r.arr_time)) || '99:99');
+    if (lf.sort === 'date_asc') {
+      list.sort((a, b) => {
+        if (a.trip_date !== b.trip_date) return String(a.trip_date).localeCompare(String(b.trip_date));
+        return timeKey(a).localeCompare(timeKey(b));
+      });
+    } else if (lf.sort === 'site_asc') {
+      list.sort((a, b) => {
+        const sc = String(a.site_name || 'ฮฮฮ').localeCompare(String(b.site_name || 'ฮฮฮ'), 'th');
+        if (sc !== 0) return sc;
+        if (a.trip_date !== b.trip_date) return String(b.trip_date).localeCompare(String(a.trip_date));
+        return timeKey(a).localeCompare(timeKey(b));
+      });
+    } else if (lf.sort === 'worker_asc') {
+      list.sort((a, b) => {
+        const wc = String(a.worker_name || '').localeCompare(String(b.worker_name || ''), 'th');
+        if (wc !== 0) return wc;
+        if (a.trip_date !== b.trip_date) return String(b.trip_date).localeCompare(String(a.trip_date));
+        return timeKey(a).localeCompare(timeKey(b));
+      });
+    } else if (lf.sort === 'time_asc') {
+      list.sort((a, b) => {
+        const tc = timeKey(a).localeCompare(timeKey(b));
+        if (tc !== 0) return tc;
+        return String(b.trip_date).localeCompare(String(a.trip_date));
+      });
+    }
+    return list;
+  }
+
+  function updateQuickFilterButtonStyles() {
+    const mode = state.activePeriodMode || 'all';
+    const periodMap = {
+      '1-15': 'btn-period-1-15',
+      '16-end': 'btn-period-16-end',
+      today: 'btn-period-today',
+      all: 'btn-period-all'
+    };
+    for (const [m, id] of Object.entries(periodMap)) {
+      const btn = $(id);
+      if (!btn) continue;
+      const active = mode === m;
+      btn.className = active
+        ? 'min-h-[32px] px-2.5 py-1 rounded-lg bg-zinc-900 text-amber-400 border border-zinc-900 text-xs font-bold shadow-xs transition cursor-pointer'
+        : m === '1-15' || m === '16-end'
+          ? 'min-h-[32px] px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold transition cursor-pointer'
+          : 'min-h-[32px] px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-medium transition cursor-pointer';
+    }
+
+    document.querySelectorAll('.filter-status-btn').forEach((btn) => {
+      const st = btn.getAttribute('data-filter-status') || '';
+      const active = st === (state.filterStatus || '');
+      btn.className = active
+        ? 'filter-status-btn min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer bg-zinc-900 text-amber-400 border-zinc-900 shadow-xs'
+        : 'filter-status-btn min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer bg-white hover:bg-amber-50 text-slate-700 border-slate-300';
+    });
+
+    const clearSearchBtn = $('btn-clear-filter-search');
+    if (clearSearchBtn) {
+      const hasSearch = Boolean($('filter-search') && $('filter-search').value.trim());
+      clearSearchBtn.classList.toggle('hidden', !hasSearch);
+      clearSearchBtn.classList.toggle('flex', hasSearch);
+    }
+  }
+
+  function resetAllFilters() {
+    $('filter-site').value = '';
+    if ($('filter-camp')) $('filter-camp').value = '';
+    if ($('filter-worker')) $('filter-worker').value = '';
+    if ($('filter-vehicle')) $('filter-vehicle').value = '';
+    $('filter-trip-type').value = '';
+    $('filter-date-from').value = '';
+    $('filter-date-to').value = '';
+    $('filter-search').value = '';
+    if ($('filter-sort')) $('filter-sort').value = 'date_desc';
+    state.filterStatus = '';
+    state.activePeriodMode = 'all';
+    loadLogs();
+  }
+
   function applyQuickPeriod(mode) {
     const monthVal = $('filter-month').value || currentMonthIso();
     const [yStr, mStr] = monthVal.split('-');
     const year = Number(yStr);
     const month = Number(mStr);
 
+    state.activePeriodMode = mode;
     if (mode === '1-15') {
       $('filter-date-from').value = `${year}-${String(month).padStart(2, '0')}-01`;
       $('filter-date-to').value = `${year}-${String(month).padStart(2, '0')}-15`;
@@ -1987,32 +2141,88 @@
       $('filter-date-from').value = t;
       $('filter-date-to').value = t;
     } else if (mode === 'all') {
-      $('filter-site').value = '';
-      $('filter-trip-type').value = '';
       $('filter-date-from').value = '';
       $('filter-date-to').value = '';
-      $('filter-search').value = '';
     }
     loadLogs();
   }
 
   function renderFilterSummaryLabel() {
     const f = getFilterParams();
-    const parts = [];
-    if (f.site_name) parts.push(`ไซต์: ${f.site_name}`);
+    const lf = getLocalFilterValues();
+    const periodParts = [];
+    if (f.site_name) periodParts.push(`ไซต์: ${f.site_name}`);
     if (f.date_from || f.date_to) {
-      parts.push(`ช่วงวันที่: ${f.date_from ? toBE(f.date_from) : '...'} - ${f.date_to ? toBE(f.date_to) : '...'}`);
+      periodParts.push(`ช่วงวันที่: ${f.date_from ? toBE(f.date_from) : '...'} - ${f.date_to ? toBE(f.date_to) : '...'}`);
     }
-    if (f.trip_type === 'normal') parts.push('รับ-ส่งปกติ');
-    if (f.trip_type === 'charter') parts.push('งานเหมา/ขนย้าย');
-    const text = parts.length ? parts.join(' • ') : 'แสดงทุกงวดวันที่';
-    if ($('filter-period-label')) $('filter-period-label').textContent = text;
-    if ($('excel-period-label')) $('excel-period-label').textContent = text;
-    if ($('gsheet-period-label')) $('gsheet-period-label').textContent = text;
+    if (f.trip_type === 'normal') periodParts.push('รับ-ส่งปกติ');
+    if (f.trip_type === 'charter') periodParts.push('งานเหมา/ขนย้าย');
+    const periodText = periodParts.length ? periodParts.join(' • ') : 'แสดงทุกงวดวันที่';
+    if ($('excel-period-label')) $('excel-period-label').textContent = periodText;
+    if ($('gsheet-period-label')) $('gsheet-period-label').textContent = periodText;
+
+    // สร้างชิปตัวกรองที่กำลังใช้งานบนหน้า รายการเที่ยววิ่ง (กด × เอาออกทีละตัวได้)
+    const chips = [];
+    if (f.site_name) chips.push({ key: 'site', label: `ไซต์: ${f.site_name}` });
+    if (lf.camp) chips.push({ key: 'camp', label: `แคมป์: ${lf.camp}` });
+    if (lf.worker) chips.push({ key: 'worker', label: `คนขับ: ${lf.worker}` });
+    if (lf.vehicle) chips.push({ key: 'vehicle', label: `รถ: ${lf.vehicle}` });
+    if (f.trip_type) chips.push({ key: 'trip_type', label: f.trip_type === 'charter' ? 'งานเหมา/ขนย้าย' : 'รับ-ส่งปกติ' });
+    if (f.date_from || f.date_to) {
+      chips.push({ key: 'date', label: `วันที่: ${f.date_from ? toBE(f.date_from) : '...'} – ${f.date_to ? toBE(f.date_to) : '...'}` });
+    }
+    if (f.search) chips.push({ key: 'search', label: `คำค้น: "${f.search}"` });
+    if (lf.status === 'missing_time') chips.push({ key: 'status', label: 'ยังไม่ใส่เวลา' });
+    else if (lf.status === 'missing_pass') chips.push({ key: 'status', label: 'ยังไม่ใส่จำนวนคน' });
+    else if (lf.status === 'missing_price') chips.push({ key: 'status', label: 'ยังไม่ใส่ราคา' });
+
+    const chipsEl = $('active-filter-chips');
+    const resetBtn = $('btn-reset-filters');
+    const periodLabelEl = $('filter-period-label');
+    if (chipsEl) {
+      chipsEl.innerHTML = chips
+        .map(
+          (c) => `
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-[11px] font-semibold">
+            <span>${escapeHtml(c.label)}</span>
+            <button type="button" data-clear-chip="${escapeHtml(c.key)}" title="ยกเลิกตัวกรองนี้"
+              class="w-3.5 h-3.5 rounded-full hover:bg-indigo-200 inline-flex items-center justify-center cursor-pointer">
+              <i class="fa-solid fa-xmark text-[9px]"></i>
+            </button>
+          </span>
+        `
+        )
+        .join('');
+    }
+    if (periodLabelEl) {
+      periodLabelEl.textContent = chips.length > 0 ? '' : 'แสดงทุกงวดวันที่ (ไม่ได้เปิดตัวกรอง)';
+    }
+    if (resetBtn) {
+      const hasAny = chips.length > 0 || lf.sort !== 'date_desc';
+      resetBtn.classList.toggle('hidden', !hasAny);
+      resetBtn.classList.toggle('inline-flex', hasAny);
+    }
+    updateQuickFilterButtonStyles();
   }
 
   function renderLogs() {
-    const logs = state.logs || [];
+    const rawLogs = state.logs || [];
+    // อัปเดตตัวเลขงานค้างเติมจากรายการในงวดปัจจุบัน (ก่อนกรอง status)
+    const baseWithoutStatus = (() => {
+      const savedStatus = state.filterStatus;
+      state.filterStatus = '';
+      const arr = applyLocalLogsFilters(rawLogs);
+      state.filterStatus = savedStatus;
+      return arr;
+    })();
+    const missTime = baseWithoutStatus.filter((l) => !String(l.dep_time || '').trim()).length;
+    const missPass = baseWithoutStatus.filter((l) => l.trip_type !== 'charter' && (l.passengers === null || l.passengers === undefined || l.passengers === '')).length;
+    const missPrice = baseWithoutStatus.filter((l) => !(Number(l.unit_price) > 0)).length;
+    if ($('badge-missing-time')) $('badge-missing-time').textContent = missTime > 0 ? `(${formatInt(missTime)})` : '';
+    if ($('badge-missing-pass')) $('badge-missing-pass').textContent = missPass > 0 ? `(${formatInt(missPass)})` : '';
+    if ($('badge-missing-price')) $('badge-missing-price').textContent = missPrice > 0 ? `(${formatInt(missPrice)})` : '';
+
+    const logs = applyLocalLogsFilters(rawLogs);
     const totalAmount = logs.reduce((acc, l) => acc + (Number(l.unit_price) || 0), 0);
 
     $('stat-filtered-logs').textContent = formatInt(logs.length);
@@ -2020,6 +2230,10 @@
     $('stat-today-logs').textContent = formatInt(state.todayLogsCount);
     $('logs-count-badge').textContent = `${formatInt(logs.length)} รายการ`;
     if ($('menu-badge-logs')) $('menu-badge-logs').textContent = formatInt(logs.length);
+    if ($('filter-result-summary')) {
+      $('filter-result-summary').textContent = `${formatInt(logs.length)} เที่ยว • รวม ${formatMoney(totalAmount)} บาท`;
+    }
+    renderFilterSummaryLabel();
 
     const tbody = $('logs-table-body');
     const mobile = $('logs-mobile-cards');
@@ -5623,17 +5837,73 @@
 
     // Filter & Quick Periods
     $('filter-site').addEventListener('change', loadLogs);
+    $('filter-camp').addEventListener('change', renderLogs);
+    $('filter-worker').addEventListener('change', renderLogs);
+    $('filter-vehicle').addEventListener('change', renderLogs);
+    $('filter-sort').addEventListener('change', renderLogs);
     $('filter-trip-type').addEventListener('change', loadLogs);
-    $('filter-date-from').addEventListener('change', loadLogs);
-    $('filter-date-to').addEventListener('change', loadLogs);
+    $('filter-date-from').addEventListener('change', () => {
+      state.activePeriodMode = 'custom';
+      loadLogs();
+    });
+    $('filter-date-to').addEventListener('change', () => {
+      state.activePeriodMode = 'custom';
+      loadLogs();
+    });
     $('filter-search').addEventListener('input', () => {
+      updateQuickFilterButtonStyles();
       clearTimeout(state.searchTimer);
       state.searchTimer = setTimeout(loadLogs, 220);
+    });
+    $('btn-clear-filter-search').addEventListener('click', () => {
+      $('filter-search').value = '';
+      loadLogs();
     });
     $('btn-period-1-15').addEventListener('click', () => applyQuickPeriod('1-15'));
     $('btn-period-16-end').addEventListener('click', () => applyQuickPeriod('16-end'));
     $('btn-period-today').addEventListener('click', () => applyQuickPeriod('today'));
     $('btn-period-all').addEventListener('click', () => applyQuickPeriod('all'));
+    $('btn-reset-filters').addEventListener('click', resetAllFilters);
+
+    document.querySelectorAll('.filter-status-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.filterStatus = btn.getAttribute('data-filter-status') || '';
+        renderLogs();
+      });
+    });
+
+    $('active-filter-chips').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-clear-chip]');
+      if (!btn) return;
+      const key = btn.getAttribute('data-clear-chip');
+      if (key === 'site') {
+        $('filter-site').value = '';
+        loadLogs();
+      } else if (key === 'camp') {
+        $('filter-camp').value = '';
+        renderLogs();
+      } else if (key === 'worker') {
+        $('filter-worker').value = '';
+        renderLogs();
+      } else if (key === 'vehicle') {
+        $('filter-vehicle').value = '';
+        renderLogs();
+      } else if (key === 'trip_type') {
+        $('filter-trip-type').value = '';
+        loadLogs();
+      } else if (key === 'date') {
+        $('filter-date-from').value = '';
+        $('filter-date-to').value = '';
+        state.activePeriodMode = 'all';
+        loadLogs();
+      } else if (key === 'search') {
+        $('filter-search').value = '';
+        loadLogs();
+      } else if (key === 'status') {
+        state.filterStatus = '';
+        renderLogs();
+      }
+    });
 
     // Exports, File Binding & Logs Actions
     $('btn-export-zone').addEventListener('click', handleExportZoneCopy);
